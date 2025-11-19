@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大五人格测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE8D6 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 欢迎页面 */
+        .welcome-page {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+        }
+
+        .welcome-page h1 {
+            font-size: 2.5em;
+            color: #FF6B6B;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-page p {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .welcome-page .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .feature-item {
+            background: #FFF8F0;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #FFD4B8;
+        }
+
+        .feature-item h3 {
+            color: #FF9A56;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: #888;
+            font-size: 0.95em;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            color: white;
+            border: none;
+            padding: 18px 60px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+            margin-top: 20px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        /* 测试页面 */
+        .test-page {
+            display: none;
+        }
+
+        .progress-container {
+            background: white;
+            border-radius: 50px;
+            padding: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: linear-gradient(90deg, #FF9A56, #FF6B6B);
+            border-radius: 50px;
+            transition: width 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #FF6B6B;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+
+        .question-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-card h2 {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .question-number {
+            color: #FF9A56;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: #FFF8F0;
+            border: 2px solid #FFD4B8;
+            padding: 18px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.15em;
+            text-align: left;
+            color: #555;
+        }
+
+        .option-btn:hover {
+            background: #FFE8D6;
+            border-color: #FF9A56;
+            transform: translateX(5px);
+        }
+
+        .option-btn.selected {
+            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            color: white;
+            border-color: #FF6B6B;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-size: 1em;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .nav-btn.prev-btn {
+            background: white;
+            color: #FF9A56;
+            border: 2px solid #FFD4B8;
+            box-shadow: none;
+        }
+
+        .nav-btn.prev-btn:hover:not(:disabled) {
+            background: #FFF8F0;
+            border-color: #FF9A56;
+        }
+
+        .nav-btn.prev-btn:disabled {
+            background: white;
+            opacity: 0.5;
+        }
+
+        /* 结果页面 */
+        .result-page {
+            display: none;
+        }
+
+        .result-header {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+        }
+
+        .result-header h1 {
+            color: #FF6B6B;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .result-header p {
+            color: #666;
+            font-size: 1em;
+        }
+
+        .radar-container {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+        }
+
+        #radarChart {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .dimensions-container {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .dimension-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+        }
+
+        .dimension-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .dimension-name {
+            font-size: 1.3em;
+            color: #FF6B6B;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dimension-score {
+            font-size: 1.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dimension-bar {
+            background: #FFF8F0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .dimension-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF9A56, #FF6B6B);
+            border-radius: 15px;
+            transition: width 1s ease;
+        }
+
+        .dimension-description {
+            color: #666;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        .dimension-level {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .level-low {
+            background: #FFE8D6;
+            color: #FF6B6B;
+        }
+
+        .level-medium {
+            background: #FFF8F0;
+            color: #FF9A56;
+        }
+
+        .level-high {
+            background: #FFCBA4;
+            color: #FF6B6B;
+        }
+
+        .suggestions-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .suggestions-card h2 {
+            color: #FF6B6B;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .suggestion-section {
+            margin-bottom: 20px;
+        }
+
+        .suggestion-section h3 {
+            color: #FF9A56;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .suggestion-section p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .suggestion-section ul {
+            margin-left: 20px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+            display: block;
+            margin: 30px auto;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .welcome-page h1 {
+                font-size: 2em;
+            }
+
+            .question-card {
+                padding: 25px;
+            }
+
+            .question-card h2 {
+                font-size: 1.2em;
+            }
+
+            .option-btn {
+                padding: 15px 20px;
+            }
+
+            .dimension-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .welcome-page .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 欢迎页面 -->
+        <div class="welcome-page" id="welcomePage">
+            <h1>大五人格测试</h1>
+            <p style="font-size: 1.2em; color: #FF9A56; font-weight: 600; margin-bottom: 25px;">科学认知自我，开启成长之旅</p>
+
+            <div style="background: #FFF8F0; padding: 20px 25px; border-radius: 15px; margin-bottom: 25px; text-align: left; border-left: 4px solid #FF9A56;">
+                <p style="color: #666; margin-bottom: 8px;">大五人格理论是心理学中应用最广泛的人格测量模型，经过数十年跨文化研究验证。</p>
+                <p style="color: #666; line-height: 1.8;">
+                    <strong style="color: #FF9A56;">五个核心维度：</strong>情绪稳定性、外向性、开放性、宜人性、尽责性
+                </p>
+            </div>
+
+            <div class="features">
+                <div class="feature-item">
+                    <h3>科学准确</h3>
+                    <p>基于权威理论，参考国际标准量表设计</p>
+                </div>
+                <div class="feature-item">
+                    <h3>可视化结果</h3>
+                    <p>雷达图直观展示五大维度得分</p>
+                </div>
+                <div class="feature-item">
+                    <h3>专业建议</h3>
+                    <p>提供个性化的成长与职业发展建议</p>
+                </div>
+            </div>
+
+            <button class="start-btn" onclick="startTest()">开始测试</button>
+
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #FFD4B8;">
+                <p style="color: #999; font-size: 0.9em; margin-bottom: 8px;">共50题，预计5-10分钟 | 请根据真实感受作答，选择最符合你日常表现的选项</p>
+                <p style="color: #999; font-size: 0.85em; margin-top: 12px;">测试结果仅供参考 · 本测试不会收集任何个人信息</p>
+            </div>
+        </div>
+
+        <!-- 测试页面 -->
+        <div class="test-page" id="testPage">
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-text" id="progressText">第 1 / 50 题</div>
+
+            <div class="question-card">
+                <div class="question-number" id="questionNumber">第 1 题</div>
+                <h2 id="questionText"></h2>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-btn prev-btn" id="prevBtn" onclick="previousQuestion()" disabled>上一题</button>
+                <button class="nav-btn" id="nextBtn" onclick="nextQuestion()" disabled>下一题</button>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div class="result-page" id="resultPage">
+            <div class="result-header">
+                <h1>你的大五人格测试结果</h1>
+                <p>以下是你的大五人格详细分析报告</p>
+            </div>
+
+            <div class="radar-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+
+            <div class="dimensions-container" id="dimensionsContainer"></div>
+
+            <div class="suggestions-card" id="suggestionsCard"></div>
+
+            <div style="display: flex; justify-content: center; gap: 15px; margin-top: 30px; flex-wrap: wrap;">
+                <button class="restart-btn" onclick="restartTest()">重新测试</button>
+                <button class="restart-btn" onclick="shareResults()" style="background: white; color: #FF9A56; border: 2px solid #FFD4B8;">分享结果</button>
+                <button class="restart-btn" onclick="saveAsImage()" style="background: white; color: #FF9A56; border: 2px solid #FFD4B8;">保存图片</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        // 测试题目数据 - 已打乱顺序，避免顺势思维
+        const questions = [
+            // 第1-10题：五个维度交叉
+            { id: 1, text: "我经常感到焦虑和担忧", dimension: "neuroticism", reverse: false },
+            { id: 11, text: "我喜欢参加聚会和社交活动", dimension: "extraversion", reverse: false },
+            { id: 21, text: "我喜欢尝试新事物和新体验", dimension: "openness", reverse: false },
+            { id: 31, text: "我通常会为他人着想", dimension: "agreeableness", reverse: false },
+            { id: 41, text: "我总是提前计划并按计划行事", dimension: "conscientiousness", reverse: false },
+            { id: 2, text: "即使遇到小挫折，我也能保持冷静", dimension: "neuroticism", reverse: true },
+            { id: 12, text: "我更喜欢独处而不是和他人在一起", dimension: "extraversion", reverse: true },
+            { id: 22, text: "我更喜欢按照常规和习惯行事", dimension: "openness", reverse: true },
+            { id: 32, text: "我倾向于质疑他人的动机", dimension: "agreeableness", reverse: true },
+            { id: 42, text: "我经常拖延重要的任务", dimension: "conscientiousness", reverse: true },
+
+            // 第11-20题：五个维度交叉
+            { id: 3, text: "我容易因为一点小事就情绪波动", dimension: "neuroticism", reverse: false },
+            { id: 13, text: "我在陌生人面前也能轻松交谈", dimension: "extraversion", reverse: false },
+            { id: 23, text: "我对艺术、音乐或文学有浓厚兴趣", dimension: "openness", reverse: false },
+            { id: 33, text: "我愿意帮助有困难的人", dimension: "agreeableness", reverse: false },
+            { id: 43, text: "我做事细致认真，追求完美", dimension: "conscientiousness", reverse: false },
+            { id: 4, text: "面对压力时，我通常能够从容应对", dimension: "neuroticism", reverse: true },
+            { id: 14, text: "我不太喜欢成为关注的焦点", dimension: "extraversion", reverse: true },
+            { id: 24, text: "我认为传统的方法往往是最好的", dimension: "openness", reverse: true },
+            { id: 34, text: "在争论中，我会坚持自己的立场", dimension: "agreeableness", reverse: true },
+            { id: 44, text: "我的工作空间通常比较杂乱", dimension: "conscientiousness", reverse: true },
+
+            // 第21-30题：五个维度交叉
+            { id: 5, text: "我经常感到紧张不安", dimension: "neuroticism", reverse: false },
+            { id: 15, text: "我是一个充满活力和热情的人", dimension: "extraversion", reverse: false },
+            { id: 25, text: "我喜欢思考抽象和哲学性的问题", dimension: "openness", reverse: false },
+            { id: 35, text: "我很容易信任他人", dimension: "agreeableness", reverse: false },
+            { id: 45, text: "我会坚持完成自己承诺的事情", dimension: "conscientiousness", reverse: false },
+            { id: 6, text: "我很少为未来感到恐惧", dimension: "neuroticism", reverse: true },
+            { id: 16, text: "在团队中，我通常比较安静", dimension: "extraversion", reverse: true },
+            { id: 26, text: "我对新想法和新观念持谨慎态度", dimension: "openness", reverse: true },
+            { id: 36, text: "我认为必要时应该为自己争取利益", dimension: "agreeableness", reverse: true },
+            { id: 46, text: "我有时会忘记自己的责任", dimension: "conscientiousness", reverse: true },
+
+            // 第31-40题：五个维度交叉
+            { id: 7, text: "我容易陷入悲观的情绪中", dimension: "neuroticism", reverse: false },
+            { id: 17, text: "我喜欢结识新朋友", dimension: "extraversion", reverse: false },
+            { id: 27, text: "我富有想象力和创造力", dimension: "openness", reverse: false },
+            { id: 37, text: "我不喜欢与他人产生冲突", dimension: "agreeableness", reverse: false },
+            { id: 47, text: "我做事有条理、有组织", dimension: "conscientiousness", reverse: false },
+            { id: 8, text: "我能很好地控制自己的情绪", dimension: "neuroticism", reverse: true },
+            { id: 18, text: "我倾向于保持低调", dimension: "extraversion", reverse: true },
+            { id: 28, text: "我更关注实际和具体的事物", dimension: "openness", reverse: true },
+            { id: 38, text: "我会毫不犹豫地表达不同意见", dimension: "agreeableness", reverse: true },
+            { id: 48, text: "我更喜欢随性而为，不喜欢过多约束", dimension: "conscientiousness", reverse: true },
+
+            // 第41-50题：五个维度交叉
+            { id: 9, text: "我经常对自己感到不满意", dimension: "neuroticism", reverse: false },
+            { id: 19, text: "我享受与他人协作完成任务", dimension: "extraversion", reverse: false },
+            { id: 29, text: "我愿意接受不同的观点和文化", dimension: "openness", reverse: false },
+            { id: 39, text: "我经常为他人的感受考虑", dimension: "agreeableness", reverse: false },
+            { id: 49, text: "我会为长远目标而自律", dimension: "conscientiousness", reverse: false },
+            { id: 10, text: "我是一个情绪稳定、心态平和的人", dimension: "neuroticism", reverse: true },
+            { id: 20, text: "长时间社交会让我感到疲惫", dimension: "extraversion", reverse: true },
+            { id: 30, text: "我对理论性的讨论不太感兴趣", dimension: "openness", reverse: true },
+            { id: 40, text: "在利益冲突时，我会优先考虑自己", dimension: "agreeableness", reverse: true },
+            { id: 50, text: "我经常临时抱佛脚", dimension: "conscientiousness", reverse: true }
+        ];
+
+        const options = [
+            { value: 1, label: "非常不同意" },
+            { value: 2, label: "不同意" },
+            { value: 3, label: "中立" },
+            { value: 4, label: "同意" },
+            { value: 5, label: "非常同意" }
+        ];
+
+        let currentQuestion = 0;
+        let answers = {};
+
+        // 开始测试
+        function startTest() {
+            document.getElementById('welcomePage').classList.add('hidden');
+            document.getElementById('testPage').style.display = 'block';
+            showQuestion(0);
+        }
+
+        // 显示问题
+        function showQuestion(index) {
+            currentQuestion = index;
+            const question = questions[index];
+
+            document.getElementById('questionNumber').textContent = `第 ${index + 1} 题`;
+            document.getElementById('questionText').textContent = question.text;
+            document.getElementById('progressText').textContent = `第 ${index + 1} / 50 题`;
+            document.getElementById('progressBar').style.width = `${((index + 1) / 50) * 100}%`;
+
+            // 渲染选项
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option.label;
+                if (answers[question.id] === option.value) {
+                    btn.classList.add('selected');
+                }
+                btn.onclick = () => selectOption(question.id, option.value);
+                optionsContainer.appendChild(btn);
+            });
+
+            // 更新导航按钮状态
+            document.getElementById('prevBtn').disabled = index === 0;
+            updateNextButton();
+        }
+
+        // 选择选项
+        function selectOption(questionId, value) {
+            answers[questionId] = value;
+
+            // 更新选中状态
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+
+            updateNextButton();
+
+            // 自动跳转到下一题（延迟300ms以显示选中效果）
+            setTimeout(() => {
+                if (currentQuestion < questions.length - 1) {
+                    nextQuestion();
+                } else {
+                    // 最后一题，延迟800ms后自动跳转到结果页面
+                    setTimeout(() => {
+                        showResults();
+                    }, 500);
+                }
+            }, 300);
+        }
+
+        // 更新下一题按钮状态
+        function updateNextButton() {
+            const nextBtn = document.getElementById('nextBtn');
+            const currentQ = questions[currentQuestion];
+            nextBtn.disabled = !answers[currentQ.id];
+
+            if (currentQuestion === questions.length - 1 && answers[currentQ.id]) {
+                nextBtn.textContent = '查看结果';
+                nextBtn.onclick = showResults;
+            } else {
+                nextBtn.textContent = '下一题';
+                nextBtn.onclick = nextQuestion;
+            }
+        }
+
+        // 上一题
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                showQuestion(currentQuestion - 1);
+            }
+        }
+
+        // 下一题
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                showQuestion(currentQuestion + 1);
+            }
+        }
+
+        // 计算结果
+        function calculateResults() {
+            const scores = {
+                neuroticism: 0,
+                extraversion: 0,
+                openness: 0,
+                agreeableness: 0,
+                conscientiousness: 0
+            };
+
+            questions.forEach(q => {
+                const answer = answers[q.id];
+                if (answer) {
+                    // 反向题需要转换分数
+                    const score = q.reverse ? (6 - answer) : answer;
+                    scores[q.dimension] += score;
+                }
+            });
+
+            // 转换为百分比（每个维度10题，10-50分，转换为0-100）
+            const percentages = {};
+            Object.keys(scores).forEach(key => {
+                percentages[key] = ((scores[key] - 10) / 40) * 100;
+            });
+
+            return percentages;
+        }
+
+        // 显示结果
+        function showResults() {
+            document.getElementById('testPage').style.display = 'none';
+            document.getElementById('resultPage').style.display = 'block';
+
+            const scores = calculateResults();
+
+            // 绘制雷达图
+            drawRadarChart(scores);
+
+            // 显示各维度详情
+            displayDimensions(scores);
+
+            // 显示建议
+            displaySuggestions(scores);
+        }
+
+        // 绘制雷达图
+        function drawRadarChart(scores) {
+            const canvas = document.getElementById('radarChart');
+            const ctx = canvas.getContext('2d');
+
+            // 设置canvas尺寸
+            canvas.width = 500;
+            canvas.height = 500;
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 180;
+
+            // 维度标签（中文）
+            const labels = [
+                '情绪稳定性',
+                '外向性',
+                '开放性',
+                '宜人性',
+                '尽责性'
+            ];
+
+            const dimensions = [
+                'neuroticism',
+                'extraversion',
+                'openness',
+                'agreeableness',
+                'conscientiousness'
+            ];
+
+            // 清空画布
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 绘制背景网格
+            ctx.strokeStyle = '#FFD4B8';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 5; i++) {
+                ctx.beginPath();
+                const r = (radius / 5) * i;
+                for (let j = 0; j <= 5; j++) {
+                    const angle = (Math.PI * 2 / 5) * j - Math.PI / 2;
+                    const x = centerX + r * Math.cos(angle);
+                    const y = centerY + r * Math.sin(angle);
+                    if (j === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                ctx.closePath();
+                ctx.stroke();
+            }
+
+            // 绘制轴线和标签
+            ctx.strokeStyle = '#FFD4B8';
+            ctx.lineWidth = 2;
+            ctx.font = 'bold 16px -apple-system, sans-serif';
+            ctx.fillStyle = '#FF6B6B';
+
+            for (let i = 0; i < 5; i++) {
+                const angle = (Math.PI * 2 / 5) * i - Math.PI / 2;
+                const x = centerX + radius * Math.cos(angle);
+                const y = centerY + radius * Math.sin(angle);
+
+                // 绘制轴线
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+
+                // 绘制标签
+                const labelX = centerX + (radius + 30) * Math.cos(angle);
+                const labelY = centerY + (radius + 30) * Math.sin(angle);
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(labels[i], labelX, labelY);
+            }
+
+            // 绘制数据区域
+            ctx.beginPath();
+            for (let i = 0; i <= 5; i++) {
+                const dim = dimensions[i % 5];
+                const score = scores[dim];
+                const angle = (Math.PI * 2 / 5) * i - Math.PI / 2;
+                const r = (radius * score) / 100;
+                const x = centerX + r * Math.cos(angle);
+                const y = centerY + r * Math.sin(angle);
+
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(255, 154, 86, 0.3)';
+            ctx.fill();
+            ctx.strokeStyle = '#FF6B6B';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // 绘制数据点
+            for (let i = 0; i < 5; i++) {
+                const dim = dimensions[i];
+                const score = scores[dim];
+                const angle = (Math.PI * 2 / 5) * i - Math.PI / 2;
+                const r = (radius * score) / 100;
+                const x = centerX + r * Math.cos(angle);
+                const y = centerY + r * Math.sin(angle);
+
+                ctx.beginPath();
+                ctx.arc(x, y, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#FF6B6B';
+                ctx.fill();
+            }
+
+            // 绘制分数标签
+            ctx.font = 'bold 14px -apple-system, sans-serif';
+            ctx.fillStyle = '#FF6B6B';
+            for (let i = 0; i < 5; i++) {
+                const dim = dimensions[i];
+                const score = scores[dim];
+                const angle = (Math.PI * 2 / 5) * i - Math.PI / 2;
+                const r = (radius * score) / 100;
+
+                // 在数据点外侧稍远处显示分数
+                const scoreX = centerX + (r + 25) * Math.cos(angle);
+                const scoreY = centerY + (r + 25) * Math.sin(angle);
+
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(Math.round(score) + '分', scoreX, scoreY);
+            }
+        }
+
+        // 显示各维度详情
+        function displayDimensions(scores) {
+            const container = document.getElementById('dimensionsContainer');
+            container.innerHTML = '';
+
+            const dimensionInfo = {
+                neuroticism: {
+                    name: '情绪稳定性',
+                    description: (score) => {
+                        // 注意：神经质得分越低越好，所以我们显示的是情绪稳定性
+                        const stability = 100 - score;
+                        if (stability >= 70) {
+                            return {
+                                level: 'high',
+                                levelText: '优秀',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你拥有卓越的情绪管理能力和心理韧性。在压力和挫折面前能保持冷静理性，不被负面情绪淹没。情绪稳定性强意味着你具有较低的神经质水平，面对生活中的不确定性和挑战时，能够保持心态平和，不易被焦虑、担忧或沮丧等负面情绪所困扰。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 在紧张情境下能够保持客观判断，避免冲动决策<br>• 遇到挫折或失败时，能够快速恢复并将注意力转向解决方案<br>• 在危机时刻成为他人可以依靠的对象，展现出沉稳可靠的一面<br>• 在高压环境中持续保持高水平表现，不易因压力而影响工作质量<br>• 能够理性处理人际冲突，不会因情绪失控而破坏关系<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 继续保持良好的情绪管理习惯，如规律运动、充足睡眠和健康饮食<br>• 承担更具挑战性的责任和项目，充分发挥情绪稳定性优势<br>• 通过分享经验帮助身边情绪管理能力较弱的人，发挥正面影响力<br>• 警惕过度承担他人的情绪负担，保持健康的人际边界<br>• 在职业发展中可考虑需要高抗压能力的岗位，如管理、危机处理、医疗等领域'
+                            };
+                        } else if (stability >= 40) {
+                            return {
+                                level: 'medium',
+                                levelText: '良好',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你的情绪总体稳定，在大多数日常情况下能够保持平和心态。然而，面对较大压力、重大变化或持续挑战时，偶尔会出现焦虑、担忧或情绪波动的情况。你具备基本的自我调节能力，虽然从负面情绪中恢复需要一定时间，但最终能够重新找回内心平衡。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 在常规工作和生活中表现稳定，能够应对一般性压力<br>• 面对突发事件或重大挑战时，可能会出现明显的焦虑或担忧<br>• 需要通过倾诉、放松活动或时间来缓解负面情绪<br>• 在情绪低落时，工作效率和决策质量可能受到影响<br>• 对他人的负面评价或批评较为敏感，需要时间消化<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 系统学习压力管理技巧，如深呼吸、正念冥想、认知重构等，找到最适合你的方法<br>• 筑牢情绪稳定的生理基础：保持充足睡眠（7-8小时）、规律运动（每周3-5次）和均衡饮食<br>• 培养可以真诚倾诉的亲密关系，必要时不要犹豫寻求专业心理支持<br>• 记录情绪触发点和应对模式，提前为高压情境准备应对策略<br>• 建立系统的情绪管理体系，这将显著提升你的生活质量和工作表现'
+                            };
+                        } else {
+                            return {
+                                level: 'low',
+                                levelText: '需要重点提升',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你较容易受负面情绪影响，经常感到焦虑、紧张、担忧或沮丧。面对压力和不确定性时，情绪反应较为强烈，且持续时间较长。可能经常陷入负面思维循环，对自己、他人或未来持悲观态度。但需要认识到，情绪管理能力是可以通过科学方法显著提升的技能。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 经常感到紧张不安，即使在没有明显压力源的情况下<br>• 容易为小事烦恼，难以从负面情绪中走出来<br>• 在做决策时容易被焦虑影响，可能导致拖延或冲动决策<br>• 睡眠质量可能受到情绪困扰的影响<br>• 人际关系中可能因情绪波动而产生矛盾<br>• 工作表现容易受情绪状态影响，出现效率波动<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>寻求专业支持（优先）：</strong>心理咨询师或认知行为疗法（CBT）对提升情绪稳定性非常有效，建议尽早咨询<br>• <strong>建立生活基础：</strong>充足睡眠（7-8小时）、规律运动（每周3-5次有氧运动）和均衡饮食是情绪稳定的基石<br>• <strong>练习正念冥想：</strong>每天10-20分钟的正念练习，研究证明可显著降低焦虑水平<br>• <strong>认知重构训练：</strong>学习识别和挑战负面自动思维，用更理性的观点替代<br>• <strong>建立支持网络：</strong>向信任的朋友或家人寻求情感支持，不要独自承受<br>• 如果情绪问题严重影响日常生活，请咨询医生评估是否需要药物辅助治疗<br>• 将提升情绪稳定性作为首要发展目标，这将为生活质量带来根本性改善'
+                            };
+                        }
+                    }
+                },
+                extraversion: {
+                    name: '外向性',
+                    description: (score) => {
+                        if (score >= 70) {
+                            return {
+                                level: 'high',
+                                levelText: '优秀',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你充满活力和热情，社交能力突出，善于与他人建立联系。作为高外向性的人，你从人际互动中获得能量，在社交场合感到自在和兴奋。表达力和感染力强，能够自然吸引他人注意并快速建立信任关系。你享受成为注意焦点，乐于在公众场合发言和表现。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 在新环境中主动打破沉默，轻松开启对话并扩展人际网络<br>• 在团队讨论中积极发言，贡献想法和意见<br>• 善于调动气氛，用热情感染和激励他人<br>• 能够轻松在陌生人面前演讲或展示<br>• 喜欢参加各种聚会、活动和团队协作<br>• 通过与他人互动获得灵感和能量<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 发挥公众演讲和团队协作优势，主动承担发言人、协调者或主持人角色<br>• 考虑担任团队管理职位或需要频繁人际互动的岗位，充分发挥领导潜力<br>• 在广泛社交的同时，注重建立少数高质量的深度关系<br>• 练习倾听技巧，确保给予他人充分的发言空间<br>• 安排适度的独处时间进行反思和自我充电<br>• 警惕在社交中过度消耗精力，保持工作生活平衡'
+                            };
+                        } else if (score >= 40) {
+                            return {
+                                level: 'medium',
+                                levelText: '良好',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你的社交倾向适中，表现出"中间性格"（ambivert）的特质。能够在外向和内向之间灵活切换，既能享受社交互动带来的乐趣，也能珍惜独处时的宁静。这种平衡性使你具有很好的环境适应能力，能够根据不同场合调整自己的社交状态。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 在熟悉的环境和人群中比较外向，在陌生场合相对保守<br>• 社交后需要一定的独处时间来恢复精力<br>• 能够根据需要表现出外向或内向的一面<br>• 既能参与团队讨论，也能独立完成工作<br>• 对社交活动的频率和规模有一定选择性<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 观察并记录在哪些情境下你更外向或内向，有意识地管理社交节奏<br>• 根据职业需求调整：如果工作需要大量人际互动，可适度练习提升外向表现<br>• 主动参加行业交流活动或专业社群，逐步提升在陌生场合的自如度<br>• 发挥内外平衡的优势，更好地理解和沟通不同性格类型的人<br>• 这种平衡本身就是一种优势，能够在不同场合灵活调整状态是很有价值的能力'
+                            };
+                        } else {
+                            return {
+                                level: 'low',
+                                levelText: '偏内向',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你更倾向内向，从独处和深度思考中获得能量。需要明确的是，内向绝非缺陷或弱点，而是一种不同的能量模式。内向者往往具备深度思考、高度专注、善于观察和深度倾听的优势。你可能在小群体或一对一交流中更自在，而大型社交场合会让你感到疲惫。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 倾向于在发言前深思熟虑，而非即兴表达<br>• 在大型社交场合感到不适或疲惫，需要独处时间恢复<br>• 更喜欢通过文字、邮件等方式沟通想法<br>• 偏好少数深度关系，而非大量浅层社交<br>• 善于倾听和观察，能够深入理解他人<br>• 在需要专注和深度思考的工作中表现出色<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>发挥内向优势：</strong>在需要深度分析、专注力、战略思考的领域发展<br>• <strong>适度社交训练：</strong>从小规模、低压力的社交开始（兴趣小组、熟悉同事），逐步扩大舒适区<br>• <strong>利用书面沟通：</strong>充分发挥写作和书面表达的优势来展示想法<br>• <strong>职业匹配：</strong>选择适合内向性格的职业方向（研发、写作、数据分析、设计、技术等）<br>• <strong>建立深度关系：</strong>专注于少数高质量的人际关系，而非追求社交圈的广度<br>• 适度提升基本社交能力对职业发展有益，但不必强迫自己成为外向者'
+                            };
+                        }
+                    }
+                },
+                openness: {
+                    name: '开放性',
+                    description: (score) => {
+                        if (score >= 70) {
+                            return {
+                                level: 'high',
+                                levelText: '优秀',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你思维开放，富有好奇心和创造力，对新观念、新体验和新事物保持高度开放态度。善于跳出常规思维框架，从多角度审视问题。高开放性的人往往具有丰富的想象力，对艺术、哲学、抽象思维有浓厚兴趣，在创新、学习和适应变化方面具有天然优势。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 能够产生独特想法和创意解决方案，将看似不相关的概念创造性地联系起来<br>• 对学习新知识、新技能保持持久热情，善于跨界吸收不同领域的知识<br>• 以包容开放的态度理解和欣赏不同文化、价值观和生活方式<br>• 喜欢探索未知领域，对新体验充满好奇<br>• 在艺术、音乐、文学、哲学等领域有较深兴趣<br>• 能够挑战既有观念，接受不确定性和模糊性<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 从事创意产业、研发、设计、战略规划等需要创新思维的领域，充分发挥优势<br>• 注意将创意和想法转化为实际成果，可与执行力强的人合作<br>• 选择1-2个核心领域深入研究，避免兴趣过于分散导致难以形成专业深度<br>• 在追求创新的同时，也要学习基本的项目管理和执行技能<br>• 保持好奇心的同时，培养批判性思维，对新想法进行理性评估<br>• 在团队中发挥创新引领作用，但也要尊重执行细节的重要性'
+                            };
+                        } else if (score >= 40) {
+                            return {
+                                level: 'medium',
+                                levelText: '良好',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你在传统与创新之间保持着良好平衡，既愿意接受新事物和新想法，也重视经验和传统方法的价值。能够根据具体情境灵活选择保守或创新的策略，表现出实用主义倾向。这种平衡性使你既能适应变化，也能保持稳定。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 对新想法持开放态度，但会先评估可行性和风险再决定是否采纳<br>• 倾向于在已验证方法的基础上进行适度改进和优化<br>• 能够在创新和稳定之间找到平衡点<br>• 对新体验有一定兴趣，但不会盲目追求新奇<br>• 在决策时会综合考虑创新性和可靠性<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 定期尝试新体验（旅行、新爱好、跨界学习），防止思维固化<br>• 根据职业需求调整：如从事创新型工作，可有意识培养更开放的心态<br>• 在创新团队中可以扮演"现实检验者"角色，既支持创新又确保可行性<br>• 保持学习新知识的习惯，同时深化在核心领域的专业性<br>• 这种平衡性本身是一种优势，能够在快速变化的环境中保持适应力'
+                            };
+                        } else {
+                            return {
+                                level: 'low',
+                                levelText: '偏保守',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你倾向于遵循传统方法和既定规则，偏好熟悉的环境、常规和方式。对新事物、新观念持谨慎态度，更相信经过验证的做法。这种保守倾向在需要稳定性和可靠性的环境中是优势，能够确保工作的一致性和质量标准。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 更喜欢使用熟悉和已验证的方法，对新方法持谨慎态度<br>• 偏好具体、实际的事物，对抽象理论或哲学讨论兴趣不大<br>• 在稳定、有规律的环境中感到更自在<br>• 决策时倾向于依赖过往经验和传统智慧<br>• 对艺术、创新等领域的兴趣相对较低<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>认识环境要求：</strong>评估所在行业的变化速度，判断是否需要提升对变化的适应能力<br>• <strong>渐进式尝试：</strong>从低风险的新体验开始（尝试新学习方法、阅读不同类型书籍），逐步扩大舒适区<br>• <strong>职业匹配：</strong>选择强调稳定性和精确性的职业（质量管控、财务审计、合规管理、生产运营等）<br>• <strong>团队互补：</strong>与开放性高的人合作，你的谨慎和可靠能够平衡他们的冒险倾向<br>• <strong>持续学习：</strong>即使偏好传统，也要保持技能更新，避免在快速变化的时代中落后<br>• 在快速变化的时代，适度提升开放性对职业发展和个人成长越来越重要'
+                            };
+                        }
+                    }
+                },
+                agreeableness: {
+                    name: '宜人性',
+                    description: (score) => {
+                        if (score >= 70) {
+                            return {
+                                level: 'high',
+                                levelText: '偏高（需警惕）',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你富有同理心，高度关注他人感受，善良、合作、乐于助人。然而，宜人性并非越高越好。过高的宜人性可能导致过度迁就他人、忽视自身需求、难以拒绝不合理要求，在人际关系中容易处于被动甚至被利用的境地。你可能会为了避免冲突而压抑自己的真实想法。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 很难拒绝他人的请求，即使会损害自己的利益或时间<br>• 在冲突中倾向于妥协或让步，即使对方明显不合理<br>• 高度关注他人评价，担心被认为"不友好"或"自私"<br>• 可能因过度付出而感到疲惫或被忽视<br>• 在团队中容易承担过多责任或被分配琐碎任务<br>• 真实想法和情绪常被压抑，难以坦诚表达<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>建立人际边界（重要）：</strong>学会区分"善良"与"软弱"，设定并坚守清晰的个人边界<br>• <strong>练习说"不"：</strong>拒绝不合理请求不等于不友善，从小事开始练习拒绝<br>• <strong>识别操纵行为：</strong>学习识别情感勒索、道德绑架、过度索取等行为模式，保护自己不被利用<br>• <strong>平衡自他需求：</strong>确保自己的核心需求得到满足，自我关怀不是自私<br>• <strong>坚持重要立场：</strong>在原则问题上坚持自己的观点，健康关系需要双方真实表达<br>• 虽然适合从事助人行业（教育、医疗、社会工作、心理咨询），但需警惕职业倦怠，保护情绪边界'
+                            };
+                        } else if (score >= 30 && score <= 70) {
+                            return {
+                                level: 'medium',
+                                levelText: '适中（理想区间）',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你在关心他人与维护自身利益之间保持了良好平衡，这是宜人性的理想区间。既具备同理心和合作能力，也能在必要时坚持立场和原则。能够建立健康、平等、互相尊重的人际关系，既不会过度牺牲自我，也不会过于自我中心。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 愿意帮助他人，但有清晰的边界意识，知道何时该拒绝<br>• 在团队中既能积极合作，也能在原则问题上坚持立场<br>• 能够以建设性方式处理冲突，不回避必要的分歧<br>• 既考虑他人感受，也维护自己的正当权益<br>• 对他人保持适度的信任，但不会盲目轻信<br>• 能够在利他和利己之间找到平衡点<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 保持当前的平衡状态，这是一种健康的人际模式<br>• 根据不同情境灵活调整：在需要团队协作时展现合作性，在需要坚持原则时表现坚定<br>• 在管理、咨询、谈判、人力资源等需要人际技巧的职业中，这种平衡是重要优势<br>• 继续培养同理心的同时，也保持对自身需求的关注<br>• 这种适中水平能让你既保持人际和谐，又维护自身权益，是长期成功的重要基础'
+                            };
+                        } else {
+                            return {
+                                level: 'low',
+                                levelText: '偏低（需注意）',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你倾向于优先考虑自身利益，对他人动机持怀疑态度，在人际互动中表现出较强的竞争性和防御性。虽然这能保护你避免被利用，但过低的宜人性可能导致人际关系紧张、难以建立信任、团队合作困难，长期来看可能影响职业发展和生活质量。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 在利益冲突时几乎总是优先考虑自己<br>• 对他人的善意和动机持怀疑态度，难以信任他人<br>• 在团队合作中容易产生摩擦和冲突<br>• 可能被认为是"难相处"或"不好合作"<br>• 对他人的困境缺乏同理心，较少主动提供帮助<br>• 人际关系相对疏远，缺少亲密和支持性关系<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>培养同理心：</strong>有意识地练习换位思考，尝试理解他人的处境和感受<br>• <strong>重建信任能力：</strong>从低风险的关系开始尝试适度信任他人，逐步建立深层联系<br>• <strong>合作练习：</strong>在团队项目中主动寻求合作机会，体验互惠互利关系的价值<br>• <strong>反思行为模式：</strong>思考当前人际模式的成因，是否有过去经历导致防御性过强<br>• <strong>认识长期利益：</strong>认识到良好人际关系对长期发展和生活幸福感的重要性<br>• <strong>专业支持：</strong>如果人际困难严重影响生活和工作，可考虑寻求心理咨询<br>• 即使在高度竞争性的领域，基本的人际协作能力仍然是成功的关键'
+                            };
+                        }
+                    }
+                },
+                conscientiousness: {
+                    name: '尽责性',
+                    description: (score) => {
+                        if (score >= 70) {
+                            return {
+                                level: 'high',
+                                levelText: '优秀',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你拥有卓越的自律能力、高度责任心和明确的目标导向。尽责性是大五人格中最能预测成功的维度——大量研究证明，高尽责性与职业成就、学业表现、健康长寿和整体生活满意度呈显著正相关。你能够设定目标并持续努力达成，对自己和工作都有高标准。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 制定详细计划并坚持执行，不轻易半途而废<br>• 善于时间管理，能够提前完成任务，很少拖延<br>• 对工作质量有高标准，追求卓越而非仅仅合格<br>• 做事有条理、有组织，工作和生活空间整洁有序<br>• 他人可以完全信赖你的承诺，你是团队中最值得依赖的成员<br>• 能够延迟满足，为长期目标克制短期诱惑<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 考虑担任管理职位或承担更大责任，充分发挥可靠性和执行力优势<br>• 在团队中可以担任指导和榜样角色，帮助他人提升执行力<br>• 警惕过度完美主义可能导致的拖延或焦虑，学会接受"足够好"<br>• 保持一定灵活性，不要过于僵化，适应变化也很重要<br>• 在追求目标的同时，不要忽视休息、娱乐和人际关系<br>• 定期反思目标的意义，确保追求的是真正重要的事情'
+                            };
+                        } else if (score >= 40) {
+                            return {
+                                level: 'medium',
+                                levelText: '良好',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你具备一定的责任心和自律能力，能够完成重要任务，但执行力和持续性仍有较大提升空间。在有外部监督或明确期限时表现较好，但在自主管理时可能会出现拖延或分心。你意识到自律的重要性，但尚未建立稳定的习惯系统。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 对重要任务能够投入努力，但可能需要截止日期的压力<br>• 有设定目标的意愿，但执行过程中容易分心或放弃<br>• 工作环境有时整洁，有时杂乱，取决于当时状态<br>• 偶尔会拖延任务，但最终能够完成<br>• 在有明确结构和监督时表现更好<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>系统化目标管理：</strong>学习使用SMART目标设定法（具体、可衡量、可实现、相关、有时限），将大目标分解为可执行的小步骤<br>• <strong>建立外部支持系统：</strong>使用任务管理工具（Todoist、Notion、滴答清单）、设置手机提醒、寻找问责伙伴定期检查进度<br>• <strong>习惯养成策略：</strong>从一个非常小的习惯开始（如每天阅读10分钟），通过小成功建立自律肌肉<br>• <strong>环境设计：</strong>优化工作环境，移除分心因素，创造专注氛围<br>• <strong>进度追踪：</strong>记录任务完成情况，从小成就中获得正反馈和动力<br>• 尽责性的提升将显著改善工作表现、职业发展和整体生活质量，值得投入精力发展'
+                            };
+                        } else {
+                            return {
+                                level: 'low',
+                                levelText: '需要重点提升',
+                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你在自律性、计划性和责任感方面目前较为缺乏，可能经常拖延、难以坚持目标、容易分心。但重要的是：尽责性是可以通过系统训练显著提升的能力，并非固定不变的特质。提升尽责性应作为优先发展目标，它将为生活各方面带来根本性改善。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 经常拖延任务，直到最后时刻才匆忙完成<br>• 难以制定和执行计划，缺乏时间管理能力<br>• 容易被干扰和诱惑分散注意力<br>• 工作和生活空间常常杂乱无章<br>• 难以坚持长期目标，容易半途而废<br>• 可能因未完成承诺而影响他人对你的信任<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>从微小习惯开始（关键）：</strong>选择一个极其微小的习惯（如每天整理书桌5分钟、每天做2个俯卧撑），建立成功体验后再逐步增加难度<br>• <strong>使用外部系统补偿：</strong><br>&nbsp;&nbsp;- 使用手机日历和提醒功能管理所有任务和约定<br>&nbsp;&nbsp;- 寻找问责伙伴或教练定期检查进度<br>&nbsp;&nbsp;- 加入学习小组或习惯养成社群，借助群体力量<br>• <strong>环境重构：</strong>物理移除诱惑源（卸载浪费时间的应用、关闭通知），创造有利于专注的环境<br>• <strong>执行意图策略：</strong>使用"如果-那么"计划（如"如果到了晚上8点，那么我就开始学习30分钟"），降低启动门槛<br>• <strong>即时奖励机制：</strong>为完成任务设置小奖励，建立正向循环<br>• <strong>评估注意力问题：</strong>如果伴随严重注意力分散和冲动控制困难，建议咨询医生评估是否存在ADHD等神经发育问题<br>• 将尽责性提升作为首要发展目标，这是改善生活质量最直接有效的途径之一'
+                            };
+                        }
+                    }
+                }
+            };
+
+            Object.keys(scores).forEach(dim => {
+                const score = scores[dim];
+                const info = dimensionInfo[dim];
+                const desc = info.description(score);
+
+                const card = document.createElement('div');
+                card.className = 'dimension-card';
+                card.innerHTML = `
+                    <div class="dimension-header">
+                        <div class="dimension-name">
+                            ${info.name}
+                            <span class="dimension-level level-${desc.level}">${desc.levelText}</span>
+                        </div>
+                        <div class="dimension-score">${Math.round(score)}分</div>
+                    </div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" style="width: ${score}%"></div>
+                    </div>
+                    <p class="dimension-description">${desc.text}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 显示综合建议
+        function displaySuggestions(scores) {
+            const container = document.getElementById('suggestionsCard');
+
+            // 判断人格类型
+            const stability = 100 - scores.neuroticism;
+            const personalityType = determinePersonalityType(scores, stability);
+
+            let suggestions = `<h2>综合评估报告</h2>`;
+
+            // 人格类型判断
+            suggestions += `<div class="suggestion-section">
+                <h3>人格类型倾向</h3>
+                <p><strong>${personalityType.type}</strong> - ${personalityType.description}</p>
+            </div>`;
+
+            // 核心优势 - 更详细的描述
+            const strengthDetails = [];
+            if (scores.conscientiousness >= 70) {
+                strengthDetails.push(`<strong>卓越的执行力（尽责性${Math.round(scores.conscientiousness)}分）：</strong>你具有强大的自律能力和目标导向，这是成功最重要的预测因素。能够制定计划并坚持执行，是团队中最值得信赖的成员。`);
+            }
+            if (stability >= 70) {
+                strengthDetails.push(`<strong>优秀的情绪管理（情绪稳定性${Math.round(stability)}分）：</strong>你在压力下保持冷静，情绪稳定，这使你能够在高压环境中持续表现出色，成为他人可以依靠的力量。`);
+            }
+            if (scores.extraversion >= 70) {
+                strengthDetails.push(`<strong>出色的社交能力（外向性${Math.round(scores.extraversion)}分）：</strong>你充满活力和热情，善于与人建立联系，在团队协作和公众场合表现自如，具有天然的领导潜力。`);
+            }
+            if (scores.openness >= 70) {
+                strengthDetails.push(`<strong>创新思维能力（开放性${Math.round(scores.openness)}分）：</strong>你思维开放，富有创造力和好奇心，能够跳出常规框架思考问题，在创新和学习方面具有明显优势。`);
+            }
+            if (scores.agreeableness >= 40 && scores.agreeableness <= 70) {
+                strengthDetails.push(`<strong>平衡的人际关系（宜人性${Math.round(scores.agreeableness)}分）：</strong>你在关心他人与维护自身利益之间保持了健康平衡，既有同理心也有边界感，能够建立平等互惠的关系。`);
+            }
+
+            // 中等水平优势
+            if (scores.conscientiousness >= 50 && scores.conscientiousness < 70) {
+                strengthDetails.push(`<strong>基本执行能力（尽责性${Math.round(scores.conscientiousness)}分）：</strong>你具备完成重要任务的能力，虽然还有提升空间，但在有明确目标时能够投入努力。`);
+            }
+            if (stability >= 50 && stability < 70) {
+                strengthDetails.push(`<strong>总体情绪稳定（情绪稳定性${Math.round(stability)}分）：</strong>你在日常情况下能够保持心态平和，虽然面对重大压力时偶有波动，但具备基本的情绪调节能力。`);
+            }
+
+            if (strengthDetails.length > 0) {
+                suggestions += `<div class="suggestion-section">
+                    <h3>核心优势分析</h3>
+                    ${strengthDetails.map(s => `<p>• ${s}</p>`).join('')}
+                    <p style="margin-top: 12px;"><strong>优势运用策略：</strong>在职业发展中应优先选择能够发挥上述优势的岗位和项目，通过强化优势而非仅仅弥补弱点，往往能获得更显著的成就。</p>
+                </div>`;
+            }
+
+            // 发展建议 - 更详细和具体
+            const improvementDetails = [];
+            let priorityCount = 0;
+
+            if (stability < 40) {
+                priorityCount++;
+                improvementDetails.push(`<strong>【优先级${priorityCount}】提升情绪管理能力（当前${Math.round(stability)}分）：</strong>情绪稳定性较低会显著影响生活质量和工作表现。建议：(1)寻求专业心理咨询或CBT治疗；(2)建立规律运动和充足睡眠习惯；(3)学习正念冥想等放松技巧。这应作为首要发展目标。`);
+            } else if (stability >= 40 && stability < 60) {
+                improvementDetails.push(`<strong>提升情绪稳定性（当前${Math.round(stability)}分）：</strong>虽然情绪总体稳定，但在高压情境下仍有提升空间。建议学习压力管理技巧，建立应对高压的策略库。`);
+            }
+
+            if (scores.conscientiousness < 40) {
+                priorityCount++;
+                improvementDetails.push(`<strong>【优先级${priorityCount}】建立自律系统（当前${Math.round(scores.conscientiousness)}分）：</strong>尽责性是成功的关键预测因素。建议：(1)从极小的习惯开始建立成功体验；(2)使用外部工具和问责系统补偿；(3)设计专注环境移除诱惑；(4)如有注意力问题可咨询医生评估ADHD。`);
+            } else if (scores.conscientiousness >= 40 && scores.conscientiousness < 60) {
+                improvementDetails.push(`<strong>提升执行力和持续性（当前${Math.round(scores.conscientiousness)}分）：</strong>具备基本责任心，但执行力仍有较大提升空间。建议使用SMART目标管理、任务清单工具、习惯追踪等方法系统化提升。`);
+            }
+
+            if (scores.extraversion < 35) {
+                improvementDetails.push(`<strong>发展基本社交能力（当前${Math.round(scores.extraversion)}分）：</strong>虽然内向是正常性格，但基本的社交能力对职业发展很重要。建议从小规模、低压力的社交场合开始练习，同时发挥内向者的深度思考优势。`);
+            }
+
+            if (scores.openness < 35) {
+                improvementDetails.push(`<strong>培养适应变化能力（当前${Math.round(scores.openness)}分）：</strong>在快速变化的时代，适度开放性很重要。建议定期尝试新体验、学习新知识，从低风险的新事物开始逐步扩大舒适区。`);
+            }
+
+            if (scores.agreeableness > 75) {
+                improvementDetails.push(`<strong>建立人际边界（当前${Math.round(scores.agreeableness)}分）：</strong>过高宜人性可能导致被利用或忽视自身需求。建议学习说"不"、识别情感操纵、确保自己核心需求得到满足。自我关怀不是自私。`);
+            } else if (scores.agreeableness < 25) {
+                improvementDetails.push(`<strong>培养同理心和协作能力（当前${Math.round(scores.agreeableness)}分）：</strong>过低宜人性可能影响团队合作和长期发展。建议有意识练习换位思考、从低风险关系开始尝试信任、体验互惠合作的价值。`);
+            }
+
+            if (improvementDetails.length > 0) {
+                suggestions += `<div class="suggestion-section">
+                    <h3>重点发展方向</h3>
+                    ${improvementDetails.map(s => `<p>• ${s}</p>`).join('')}
+                    <p style="margin-top: 12px;"><strong>发展策略提示：</strong>优先解决标注优先级的项目，因为它们对整体生活质量影响最大。其他维度可以根据职业需求和个人目标选择性发展。</p>
+                </div>`;
+            }
+
+            // 职业建议 - 更加个性化
+            const careerSuggestion = getCareerSuggestion(scores, stability);
+            suggestions += `<div class="suggestion-section">
+                <h3>职业发展建议</h3>
+                <p>${careerSuggestion}</p>
+            </div>`;
+
+            container.innerHTML = suggestions;
+        }
+
+        // 判断人格类型（基于用户提供的理论）
+        function determinePersonalityType(scores, stability) {
+            const isHighAchiever = scores.conscientiousness >= 60 && scores.extraversion >= 50;
+            const isLowNeuroticism = stability >= 60;
+            const isHighAgreeableness = scores.agreeableness >= 70;
+            const isLowConfidence = stability < 40 && scores.extraversion < 40;
+
+            if (isHighAchiever && isLowNeuroticism) {
+                return {
+                    type: 'A型人格（成就导向型）',
+                    description: '展现出强烈的进取心和抱负，追求卓越成就，充满活力，能够承受压力并保持高效。这种类型在职场中通常具有较强的竞争力和领导潜力。建议在追求成功的同时关注工作生活平衡，避免过度透支身心健康。'
+                };
+            } else if (scores.neuroticism < 40 && scores.conscientiousness < 60 && scores.extraversion >= 40 && scores.extraversion <= 70) {
+                return {
+                    type: 'B型人格（平和放松型）',
+                    description: '性格相对平和，能够享受生活，不会给自己过多压力。懂得在工作与休闲之间保持平衡，具有良好的压力管理能力。这是一种有利于身心健康的人格模式，建议继续保持。'
+                };
+            } else if (isLowConfidence && isHighAgreeableness) {
+                return {
+                    type: 'C型人格（压抑迁就型）',
+                    description: '可能倾向于压抑情绪、过度迁就他人，缺乏自信。研究表明这种模式长期来看可能对身心健康产生不利影响。重点发展方向：学习表达自己的真实需求，建立健康的人际边界，培养自信心。必要时可寻求专业心理咨询支持。人格模式是可以通过系统训练改变的。'
+                };
+            } else {
+                return {
+                    type: '混合型人格',
+                    description: '人格特质呈现多元化特征，不完全符合单一分类。这是正常现象，每个人都具有独特的人格组合。建议重点关注需要提升的维度，同时发挥现有优势，实现个性化发展。'
+                };
+            }
+        }
+
+        // 职业建议 - 更加个性化和详细
+        function getCareerSuggestion(scores, stability) {
+            let suggestion = '';
+
+            // 优先处理需要发展的情况
+            if (stability < 35 || scores.conscientiousness < 35) {
+                suggestion = '<strong>当前建议：</strong>鉴于情绪稳定性或自律性较低，建议优先专注于这些核心能力的提升。这将为职业发展打开更广阔的机会。';
+
+                if (scores.openness >= 60 || scores.extraversion >= 60) {
+                    suggestion += '初期可考虑灵活度较高、发挥创造力或社交优势的工作（如自由职业、创意设计、销售等），同时系统性建立自我管理能力。';
+                } else {
+                    suggestion += '初期可寻找结构化程度较高、有明确指导和反馈的工作环境，借助外部系统建立工作习惯。';
+                }
+
+                suggestion += '随着核心能力提升，职业选择范围将显著扩大。';
+                return suggestion;
+            }
+
+            // 根据得分组合提供个性化建议
+            const highC = scores.conscientiousness >= 65;
+            const highE = scores.extraversion >= 65;
+            const highO = scores.openness >= 65;
+            const highA = scores.agreeableness >= 50 && scores.agreeableness <= 75;
+            const highStab = stability >= 65;
+
+            const midC = scores.conscientiousness >= 45 && scores.conscientiousness < 65;
+            const midE = scores.extraversion >= 45 && scores.extraversion < 65;
+            const lowE = scores.extraversion < 45;
+            const lowO = scores.openness < 45;
+
+            // 高执行力 + 高外向 + 高开放 = 综合型领导者
+            if (highC && highE && highO) {
+                suggestion = `<strong>综合型领导者潜质：</strong>你的高执行力（${Math.round(scores.conscientiousness)}分）、社交能力（${Math.round(scores.extraversion)}分）和创新思维（${Math.round(scores.openness)}分）结合，具备成为优秀领导者的潜质。<br><br>`;
+                suggestion += '<strong>推荐职业方向：</strong>创业、高级管理、战略咨询、产品管理、市场营销总监、业务拓展等需要统筹全局的角色。';
+                suggestion += `${highStab ? '你的情绪稳定性也很优秀，能够在高压下保持表现，非常适合承担重大责任。' : ''}`;
+                suggestion += `${highA ? '良好的人际协调能力将帮助你建立高效团队。' : ''}`;
+            }
+            // 高执行力 + 高开放 + 低外向 = 专家型人才
+            else if (highC && highO && lowE) {
+                suggestion = `<strong>专家型人才：</strong>你的高执行力（${Math.round(scores.conscientiousness)}分）和创新思维（${Math.round(scores.openness)}分）结合内向性格（${Math.round(scores.extraversion)}分），适合需要深度专注和创造性解决问题的专业领域。<br><br>`;
+                suggestion += '<strong>推荐职业方向：</strong>研发工程师、数据科学家、设计师（UX/UI、产品、建筑）、科学研究、技术写作、软件架构师等。这些领域重视深度思考和创新能力，不需要频繁社交。';
+            }
+            // 高执行力 + 高外向 + 中等/低开放 = 管理执行型
+            else if (highC && highE && !highO) {
+                suggestion = `<strong>管理执行型：</strong>你的高执行力（${Math.round(scores.conscientiousness)}分）和社交能力（${Math.round(scores.extraversion)}分）使你适合需要组织协调和人际管理的职位。<br><br>`;
+                suggestion += '<strong>推荐职业方向：</strong>项目管理、运营管理、人力资源、销售管理、行政管理、客户成功经理等。这些角色需要严谨执行和人际协调，但不要求高度创新。';
+            }
+            // 高执行力 + 高宜人性 + 低外向 = 专业服务型
+            else if (highC && highA && lowE) {
+                suggestion = `<strong>专业服务型：</strong>你的责任心（${Math.round(scores.conscientiousness)}分）、同理心和内向性格（${Math.round(scores.extraversion)}分）适合需要专业深度和一对一服务的领域。<br><br>`;
+                suggestion += '<strong>推荐职业方向：</strong>心理咨询、医疗健康专业、教育培训（小班）、技术支持、客户服务（深度服务）、会计审计等需要专业性和关怀的工作。';
+            }
+            // 高外向 + 高宜人性 + 中等执行力 = 人际关系型
+            else if (highE && highA && midC) {
+                suggestion = `<strong>人际关系型：</strong>你的社交能力（${Math.round(scores.extraversion)}分）和同理心（${Math.round(scores.agreeableness)}分）是核心优势，建议进一步提升执行力（${Math.round(scores.conscientiousness)}分）将显著增强职业竞争力。<br><br>`;
+                suggestion += '<strong>推荐职业方向：</strong>销售、客户关系管理、人力资源、公关、社会工作、培训师、活动策划等以人为中心的工作。同时建议培养项目管理能力以提升职业天花板。';
+            }
+            // 高开放 + 中等执行力 = 创意型（需要加强执行）
+            else if (highO && midC) {
+                suggestion = `<strong>创意型人才：</strong>你的创新思维（${Math.round(scores.openness)}分）是优势，但执行力（${Math.round(scores.conscientiousness)}分）的提升将帮助你把创意转化为成果。<br><br>`;
+                suggestion += '<strong>推荐职业方向：</strong>创意设计、内容创作、营销策划、产品设计、用户研究等需要创新但也需要一定执行力的领域。建议寻找能够与执行力强的伙伴合作的机会，或加入有良好流程支持的团队。';
+            }
+            // 内向 + 高执行力 + 低开放 = 技术执行型
+            else if (lowE && highC && lowO) {
+                suggestion = `<strong>技术执行型：</strong>你的执行力（${Math.round(scores.conscientiousness)}分）和专注力是核心竞争力，适合需要精确和可靠性的技术领域。<br><br>`;
+                suggestion += '<strong>推荐职业方向：</strong>质量管控、财务审计、数据分析、系统运维、生产管理、合规管理等强调准确性和稳定性的工作。这些领域重视可靠性而非创新性。';
+            }
+            // 平衡型性格
+            else if (midC && midE) {
+                suggestion = `<strong>平衡型性格：</strong>你的各维度相对均衡（尽责性${Math.round(scores.conscientiousness)}分，外向性${Math.round(scores.extraversion)}分），具有较好的适应性。<br><br>`;
+                suggestion += '<strong>职业发展策略：</strong>可以根据兴趣和机会选择职业方向，同时建议：(1)识别并强化1-2个核心优势维度；(2)根据目标职业有针对性地提升相关能力；(3)在工作中尝试不同角色，发现自己真正擅长和享受的领域。平衡性本身是优势，能够胜任多种类型的工作。';
+            }
+            // 默认建议
+            else {
+                suggestion = `<strong>个性化发展建议：</strong>基于你的人格特征组合（尽责性${Math.round(scores.conscientiousness)}分，外向性${Math.round(scores.extraversion)}分，开放性${Math.round(scores.openness)}分），建议：<br><br>`;
+
+                if (scores.conscientiousness >= 55) {
+                    suggestion += '你的责任心是可靠的基础，';
+                }
+                if (scores.extraversion >= 55) {
+                    suggestion += '社交能力可以帮助你建立人脉网络，';
+                } else {
+                    suggestion += '可以发挥内向者的深度思考优势，';
+                }
+                if (scores.openness >= 55) {
+                    suggestion += '创新思维使你能够应对变化。';
+                }
+
+                suggestion += '<br><br><strong>行动建议：</strong>通过实际工作经验探索最适合自己的职业方向，在不同项目和角色中发现真正的兴趣所在。同时关注上述"重点发展方向"，系统性提升能力将持续扩大职业选择范围。';
+            }
+
+            return suggestion;
+        }
+
+        // 重新测试
+        function restartTest() {
+            currentQuestion = 0;
+            answers = {};
+            document.getElementById('resultPage').style.display = 'none';
+            document.getElementById('welcomePage').classList.remove('hidden');
+            document.getElementById('nextBtn').textContent = '下一题';
+        }
+
+        // 分享结果
+        function shareResults() {
+            const shareText = '我刚完成了大五人格测试，快来测测你的人格特质吧！';
+            const shareUrl = window.location.href;
+
+            // 尝试使用Web Share API（移动端支持）
+            if (navigator.share) {
+                navigator.share({
+                    title: '大五人格测试',
+                    text: shareText,
+                    url: shareUrl
+                }).catch(err => {
+                    console.log('分享取消或失败', err);
+                });
+            } else {
+                // 降级方案：复制链接
+                const textArea = document.createElement('textarea');
+                textArea.value = shareUrl;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+
+                try {
+                    document.execCommand('copy');
+                    alert('链接已复制到剪贴板，可以分享给朋友啦！\n\n' + shareUrl);
+                } catch (err) {
+                    alert('复制失败，请手动复制链接：\n\n' + shareUrl);
+                }
+
+                document.body.removeChild(textArea);
+            }
+        }
+
+        // 保存为图片
+        function saveAsImage() {
+            const resultPage = document.getElementById('resultPage');
+
+            // 显示加载提示
+            const loadingMsg = document.createElement('div');
+            loadingMsg.textContent = '正在生成图片...';
+            loadingMsg.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.8); color: white; padding: 20px 40px; border-radius: 10px; z-index: 9999; font-size: 16px;';
+            document.body.appendChild(loadingMsg);
+
+            // 使用html2canvas生成图片
+            html2canvas(resultPage, {
+                backgroundColor: '#FFF8F0',
+                scale: 2, // 提高清晰度
+                logging: false,
+                useCORS: true
+            }).then(canvas => {
+                // 移除加载提示
+                document.body.removeChild(loadingMsg);
+
+                // 转换为图片并下载
+                canvas.toBlob(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.download = '我的大五人格测试结果.png';
+                    link.href = url;
+                    link.click();
+                    URL.revokeObjectURL(url);
+
+                    // 成功提示
+                    alert('图片已保存，可以分享到朋友圈啦！');
+                }, 'image/png');
+            }).catch(err => {
+                document.body.removeChild(loadingMsg);
+                alert('生成图片失败，请稍后重试');
+                console.error('html2canvas error:', err);
+            });
+        }
+    </script>
+</body>
+</html>

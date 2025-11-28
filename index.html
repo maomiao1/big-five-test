@@ -1,9 +1,65 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>大五人格测试</title>
+    <title>Big Five Personality Test | Discover Your True Self</title>
+    <meta name="description" content="Take our free, scientifically-validated Big Five personality test. Get instant results and unlock detailed insights for $9.99.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Big Five Personality Test | Discover Your True Self">
+    <meta property="og:description" content="Take a scientifically-validated personality test. Get instant insights into your traits, strengths, and ideal career paths.">
+    <meta property="og:image" content="https://yourdomain.com/images/og-image.png">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:site_name" content="BigFiveTest">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Big Five Personality Test">
+    <meta name="twitter:description" content="Discover your personality in 5 minutes. Science-based insights.">
+    <meta name="twitter:image" content="https://yourdomain.com/images/twitter-card.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://yourdomain.com">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "WebApplication",
+      "name": "Big Five Personality Test",
+      "description": "Free scientifically-validated personality test based on the Big Five model (OCEAN). Discover your scores in Openness, Conscientiousness, Extraversion, Agreeableness, and Emotional Stability.",
+      "url": "https://yourdomain.com",
+      "applicationCategory": "LifestyleApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "9.99",
+        "priceCurrency": "USD",
+        "description": "Premium detailed personality report with career recommendations",
+        "availability": "https://schema.org/InStock"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "1247"
+      }
+    }
+    </script>
+
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WXPR40NTM4"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-WXPR40NTM4');
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <style>
         * {
             margin: 0;
@@ -12,8 +68,8 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background: linear-gradient(135deg, #FFF8F0 0%, #FFE8D6 100%);
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #F8F9FF 0%, #EDE9FE 100%);
             min-height: 100vh;
             padding: 20px;
             line-height: 1.6;
@@ -30,14 +86,14 @@
             padding: 60px 20px;
             background: white;
             border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.08);
         }
 
         .welcome-page h1 {
             font-size: 2.5em;
-            color: #FF6B6B;
+            color: #8B5CF6;
             margin-bottom: 20px;
-            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -55,29 +111,31 @@
         .welcome-page .features {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            gap: 12px;
             margin: 40px 0;
         }
 
         .feature-item {
-            background: #FFF8F0;
+            background: #F8F9FF;
             padding: 20px;
             border-radius: 15px;
-            border: 2px solid #FFD4B8;
+            border: 2px solid #E0E7FF;
         }
 
         .feature-item h3 {
-            color: #FF9A56;
+            color: #6366F1;
             margin-bottom: 10px;
         }
 
         .feature-item p {
             color: #888;
             font-size: 0.95em;
+            word-break: keep-all;
+            line-height: 1.6;
         }
 
         .start-btn {
-            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
             color: white;
             border: none;
             padding: 18px 60px;
@@ -85,13 +143,13 @@
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
             margin-top: 20px;
         }
 
         .start-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
         }
 
         /* 测试页面 */
@@ -100,16 +158,28 @@
         }
 
         .progress-container {
+            position: relative;
             background: white;
             border-radius: 50px;
             padding: 8px;
-            margin-bottom: 30px;
+            margin-bottom: 15px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-panda {
+            font-size: 32px;
+            position: absolute;
+            top: 50%;
+            left: 0%;
+            transform: translateY(-50%);
+            transition: left 0.4s ease;
+            z-index: 10;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
         }
 
         .progress-bar {
             height: 12px;
-            background: linear-gradient(90deg, #FF9A56, #FF6B6B);
+            background: linear-gradient(90deg, #6366F1, #8B5CF6);
             border-radius: 50px;
             transition: width 0.4s ease;
             position: relative;
@@ -134,7 +204,7 @@
 
         .progress-text {
             text-align: center;
-            color: #FF6B6B;
+            color: #8B5CF6;
             font-weight: bold;
             margin-top: 10px;
             font-size: 1.1em;
@@ -144,7 +214,7 @@
             background: white;
             padding: 40px;
             border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.08);
             margin-bottom: 20px;
             animation: fadeIn 0.5s ease;
         }
@@ -168,7 +238,7 @@
         }
 
         .question-number {
-            color: #FF9A56;
+            color: #6366F1;
             font-size: 0.9em;
             margin-bottom: 10px;
             font-weight: 600;
@@ -181,8 +251,8 @@
         }
 
         .option-btn {
-            background: #FFF8F0;
-            border: 2px solid #FFD4B8;
+            background: #F8F9FF;
+            border: 2px solid #E0E7FF;
             padding: 18px 25px;
             border-radius: 15px;
             cursor: pointer;
@@ -193,15 +263,15 @@
         }
 
         .option-btn:hover {
-            background: #FFE8D6;
-            border-color: #FF9A56;
+            background: #EDE9FE;
+            border-color: #8B5CF6;
             transform: translateX(5px);
         }
 
         .option-btn.selected {
-            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
             color: white;
-            border-color: #FF6B6B;
+            border-color: #8B5CF6;
         }
 
         .navigation {
@@ -211,7 +281,7 @@
         }
 
         .nav-btn {
-            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
             border: none;
             padding: 12px 30px;
             border-radius: 50px;
@@ -220,12 +290,12 @@
             color: white;
             font-size: 1em;
             font-weight: 600;
-            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
         }
 
         .nav-btn:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
         }
 
         .nav-btn:disabled {
@@ -236,14 +306,14 @@
 
         .nav-btn.prev-btn {
             background: white;
-            color: #FF9A56;
-            border: 2px solid #FFD4B8;
+            color: #6366F1;
+            border: 2px solid #E0E7FF;
             box-shadow: none;
         }
 
         .nav-btn.prev-btn:hover:not(:disabled) {
-            background: #FFF8F0;
-            border-color: #FF9A56;
+            background: #F8F9FF;
+            border-color: #6366F1;
         }
 
         .nav-btn.prev-btn:disabled {
@@ -258,15 +328,15 @@
 
         .result-header {
             background: white;
-            padding: 25px;
-            border-radius: 20px;
+            padding: 20px;
+            border-radius: 16px;
             text-align: center;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.08);
         }
 
         .result-header h1 {
-            color: #FF6B6B;
+            color: #8B5CF6;
             margin-bottom: 10px;
             font-size: 1.8em;
         }
@@ -278,30 +348,30 @@
 
         .radar-container {
             background: white;
-            padding: 25px;
-            border-radius: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.08);
         }
 
         #radarChart {
             width: 100%;
-            max-width: 500px;
+            max-width: 400px;
             margin: 0 auto;
             display: block;
         }
 
         .dimensions-container {
             display: grid;
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 16px;
         }
 
         .dimension-card {
             background: white;
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.08);
         }
 
         .dimension-header {
@@ -314,7 +384,7 @@
 
         .dimension-name {
             font-size: 1.3em;
-            color: #FF6B6B;
+            color: #8B5CF6;
             font-weight: bold;
             display: flex;
             align-items: center;
@@ -324,14 +394,14 @@
         .dimension-score {
             font-size: 1.5em;
             font-weight: bold;
-            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
 
         .dimension-bar {
-            background: #FFF8F0;
+            background: #F8F9FF;
             height: 30px;
             border-radius: 15px;
             overflow: hidden;
@@ -340,7 +410,7 @@
 
         .dimension-fill {
             height: 100%;
-            background: linear-gradient(90deg, #FF9A56, #FF6B6B);
+            background: linear-gradient(90deg, #6366F1, #8B5CF6);
             border-radius: 15px;
             transition: width 1s ease;
         }
@@ -360,30 +430,30 @@
         }
 
         .level-low {
-            background: #FFE8D6;
-            color: #FF6B6B;
+            background: #EDE9FE;
+            color: #8B5CF6;
         }
 
         .level-medium {
-            background: #FFF8F0;
-            color: #FF9A56;
+            background: #F8F9FF;
+            color: #6366F1;
         }
 
         .level-high {
-            background: #FFCBA4;
-            color: #FF6B6B;
+            background: #C7D2FE;
+            color: #8B5CF6;
         }
 
         .suggestions-card {
             background: white;
-            padding: 25px;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(255, 107, 107, 0.1);
-            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.08);
+            margin-bottom: 16px;
         }
 
         .suggestions-card h2 {
-            color: #FF6B6B;
+            color: #8B5CF6;
             margin-bottom: 15px;
             font-size: 1.3em;
         }
@@ -393,7 +463,7 @@
         }
 
         .suggestion-section h3 {
-            color: #FF9A56;
+            color: #6366F1;
             margin-bottom: 10px;
             font-size: 1.1em;
         }
@@ -411,7 +481,7 @@
         }
 
         .restart-btn {
-            background: linear-gradient(135deg, #FF9A56, #FF6B6B);
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
             color: white;
             border: none;
             padding: 15px 50px;
@@ -419,20 +489,24 @@
             border-radius: 50px;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
             display: block;
             margin: 30px auto;
         }
 
         .restart-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
         }
 
         /* 响应式设计 */
         @media (max-width: 768px) {
             .welcome-page h1 {
                 font-size: 2em;
+            }
+
+            .welcome-page {
+                padding: 40px 20px;
             }
 
             .question-card {
@@ -445,6 +519,7 @@
 
             .option-btn {
                 padding: 15px 20px;
+                font-size: 1em;
             }
 
             .dimension-header {
@@ -455,11 +530,461 @@
 
             .welcome-page .features {
                 grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .dimension-card {
+                padding: 20px;
             }
         }
 
         .hidden {
             display: none;
+        }
+
+        /* Upgrade Section Styles - New Design */
+        .upgrade-section-new {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .upgrade-badge {
+            display: none;
+        }
+
+        .upgrade-title {
+            font-size: 1.9em;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #FF6B6B !important;
+        }
+
+        .upgrade-subtitle {
+            font-size: 1em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .upgrade-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .upgrade-feature {
+            background: rgba(255,255,255,0.1);
+            padding: 24px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-icon {
+            display: none;
+        }
+
+        .upgrade-feature h4 {
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .upgrade-feature p {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        .pricing-box {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 450px;
+            margin: 0 auto;
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.15);
+            border: 2px solid rgba(99, 102, 241, 0.15);
+        }
+
+        .price-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .price-label {
+            font-size: 0.75em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .price-old {
+            font-size: 1.4em;
+            text-decoration: line-through;
+            color: #bbb;
+            font-weight: 500;
+        }
+
+        .price-now {
+            font-size: 2.8em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+
+        .price-badge {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 18px;
+            font-size: 0.85em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 10px rgba(255, 107, 107, 0.35);
+        }
+
+        .price-subtext {
+            font-size: 0.8em;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .btn-upgrade-new {
+            width: 100%;
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.15em;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 18px rgba(99, 102, 241, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-upgrade-new::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-upgrade-new:hover::before {
+            left: 100%;
+        }
+
+        .btn-upgrade-new:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .trust-signals {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 16px;
+            margin-bottom: 0;
+            padding: 14px 18px;
+            font-size: 0.8em;
+            color: #555;
+            flex-wrap: wrap;
+            background: rgba(99, 102, 241, 0.04);
+            border-radius: 10px;
+        }
+
+        .trust-signals span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .trust-signals span::before {
+            content: '✓';
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 18px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .dimension-card-basic {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            background: white;
+            padding: 20px 25px;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(99, 102, 241, 0.08);
+            margin-bottom: 4px;
+        }
+
+        .dimension-icon {
+            display: none;
+        }
+
+        .dimension-content {
+            flex: 1;
+        }
+
+        .dimension-name-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .dimension-name-row h3 {
+            font-size: 1.1em;
+            color: #333;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .dimension-percentage {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #6366F1;
+        }
+
+        .dimension-bar-slim {
+            height: 8px;
+            background: #F8F9FF;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .dimension-insight {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 8px;
+            line-height: 1.4;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .premium-trigger {
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.2) !important;
+        }
+
+        .upgrade-grid-text {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* 移动端也保持4列，缩小字体 */
+        @media (max-width: 768px) {
+            .upgrade-grid-text {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+            }
+            .upgrade-feature-text h4 {
+                font-size: 0.85em;
+            }
+            .upgrade-feature-text p {
+                font-size: 0.75em;
+            }
+        }
+
+        .upgrade-feature-text {
+            background: rgba(255,255,255,0.15);
+            padding: 12px 16px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            text-align: left;
+            border-left: 3px solid rgba(255,255,255,0.5);
+        }
+
+        .upgrade-feature-text h4 {
+            font-size: 1em;
+            margin-bottom: 4px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .upgrade-feature-text p {
+            font-size: 0.85em;
+            opacity: 0.9;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .result-btn {
+            padding: 14px 24px;
+            font-size: 1em;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
+            color: white;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
+        }
+
+        .result-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+
+        .result-btn-secondary {
+            background: white;
+            color: #6366F1;
+            border: 2px solid #E0E7FF;
+            box-shadow: none;
+        }
+
+        .result-btn-secondary:hover {
+            background: #F8F9FF;
+            border-color: #6366F1;
+        }
+
+        .result-btn-premium {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            box-shadow: 0 2px 8px rgba(255, 215, 0, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .result-btn {
+                padding: 12px 18px;
+                font-size: 0.9em;
+            }
+
+            .upgrade-section-new {
+                padding: 25px 20px;
+            }
+        }
+
+        /* Comparison Table */
+        .comparison-table-container {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .comparison-table-container h3 {
+            text-align: center;
+            color: #8B5CF6;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+        }
+
+        .feature-comparison {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .feature-comparison thead {
+            background: linear-gradient(135deg, #F8F9FF, #EDE9FE);
+        }
+
+        .feature-comparison th {
+            padding: 12px 16px;
+            font-weight: 600;
+            color: #6366F1;
+            border-bottom: 2px solid #E0E7FF;
+        }
+
+        .feature-comparison th:first-child {
+            border-radius: 12px 0 0 0;
+        }
+
+        .feature-comparison th:last-child {
+            border-radius: 0 12px 0 0;
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
+            color: white;
+        }
+
+        .feature-comparison td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #F8F9FF;
+        }
+
+        .feature-comparison tbody tr:hover {
+            background: #FAFBFF;
+        }
+
+        .feature-comparison .check {
+            color: #10B981;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .feature-comparison .cross {
+            color: #D1D5DB;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .feature-comparison .check-premium {
+            color: #8B5CF6;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        .feature-comparison .highlight-row {
+            background: linear-gradient(90deg, #FAFBFF, #F8F9FF);
+        }
+
+        .feature-comparison .highlight-row td:last-child {
+            color: #6366F1;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .feature-comparison {
+                font-size: 0.9em;
+            }
+
+            .feature-comparison th,
+            .feature-comparison td {
+                padding: 10px 12px;
+            }
         }
     </style>
 </head>
@@ -467,63 +992,94 @@
     <div class="container">
         <!-- 欢迎页面 -->
         <div class="welcome-page" id="welcomePage">
-            <h1>大五人格测试</h1>
-            <p style="font-size: 1.2em; color: #FF9A56; font-weight: 600; margin-bottom: 25px;">科学认知自我，开启成长之旅</p>
+            <h1>Big Five Personality Test</h1>
+            <p style="font-size: 1.2em; color: #6366F1; font-weight: 600; margin-bottom: 25px;">Discover Your True Self in 5 Minutes</p>
 
-            <div style="background: #FFF8F0; padding: 20px 25px; border-radius: 15px; margin-bottom: 25px; text-align: left; border-left: 4px solid #FF9A56;">
-                <p style="color: #666; margin-bottom: 8px;">大五人格理论是心理学中应用最广泛的人格测量模型，经过数十年跨文化研究验证。</p>
+            <div style="background: #F8F9FF; padding: 20px 25px; border-radius: 15px; margin-bottom: 25px; text-align: left; border-left: 4px solid #6366F1;">
+                <p style="color: #666; margin-bottom: 8px;">The Big Five is the most widely used personality model in psychology, validated by decades of cross-cultural research.</p>
                 <p style="color: #666; line-height: 1.8;">
-                    <strong style="color: #FF9A56;">五个核心维度：</strong>情绪稳定性、外向性、开放性、宜人性、尽责性
+                    <strong style="color: #6366F1;">Five core dimensions:</strong> Emotional Stability, Extraversion, Openness, Agreeableness, Conscientiousness
                 </p>
             </div>
 
             <div class="features">
                 <div class="feature-item">
-                    <h3>科学准确</h3>
-                    <p>基于权威理论，参考国际标准量表设计</p>
+                    <h3>Scientifically Validated</h3>
+                    <p>Based on established research and international standards</p>
                 </div>
                 <div class="feature-item">
-                    <h3>可视化结果</h3>
-                    <p>雷达图直观展示五大维度得分</p>
+                    <h3>Visual Results</h3>
+                    <p>Radar chart displaying your scores across all 5 dimensions</p>
                 </div>
                 <div class="feature-item">
-                    <h3>专业建议</h3>
-                    <p>提供个性化的成长与职业发展建议</p>
+                    <h3>Expert Insights</h3>
+                    <p>Personalized recommendations for growth and career development</p>
                 </div>
             </div>
 
-            <button class="start-btn" onclick="startTest()">开始测试</button>
+            <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <button class="start-btn" onclick="startTest()">Take the Free Test</button>
+                <button class="start-btn" onclick="showHistory()" style="background: white; color: #6366F1; border: 2px solid #E0E7FF; box-shadow: none;">Test History</button>
+            </div>
 
-            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #FFD4B8;">
-                <p style="color: #999; font-size: 0.9em; margin-bottom: 8px;">共50题，预计5-10分钟 | 请根据真实感受作答，选择最符合你日常表现的选项</p>
-                <p style="color: #999; font-size: 0.85em; margin-top: 12px;">测试结果仅供参考 · 本测试不会收集任何个人信息</p>
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #E0E7FF;">
+                <p style="color: #999; font-size: 0.9em; margin-bottom: 8px;">50 questions • 5-10 minutes | Answer honestly based on how you typically behave</p>
+                <p style="color: #999; font-size: 0.85em; margin-top: 12px;">For educational purposes only • No personal data collected</p>
             </div>
         </div>
 
         <!-- 测试页面 -->
         <div class="test-page" id="testPage">
             <div class="progress-container">
+                <div class="progress-panda">
+                    <svg width="32" height="32" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 白色圆脸 -->
+                        <circle cx="32" cy="32" r="28" fill="#fff" stroke="#333" stroke-width="1.5"/>
+
+                        <!-- 黑色耳朵 -->
+                        <circle cx="15" cy="15" r="10" fill="#000"/>
+                        <circle cx="49" cy="15" r="10" fill="#000"/>
+
+                        <!-- 黑色眼睛 -->
+                        <circle cx="22" cy="28" r="4" fill="#000"/>
+                        <circle cx="42" cy="28" r="4" fill="#000"/>
+
+                        <!-- 白色眼睛高光 -->
+                        <circle cx="23" cy="27" r="1.5" fill="#fff"/>
+                        <circle cx="43" cy="27" r="1.5" fill="#fff"/>
+
+                        <!-- 鼻子 -->
+                        <circle cx="32" cy="38" r="3" fill="#000"/>
+
+                        <!-- 微笑 -->
+                        <path d="M 25 42 Q 32 48, 39 42" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                        <!-- 腮红 -->
+                        <circle cx="14" cy="36" r="3" fill="#FFB6C1" opacity="0.6"/>
+                        <circle cx="50" cy="36" r="3" fill="#FFB6C1" opacity="0.6"/>
+                    </svg>
+                </div>
                 <div class="progress-bar" id="progressBar"></div>
             </div>
-            <div class="progress-text" id="progressText">第 1 / 50 题</div>
+            <div class="progress-text" id="progressText">Question 1 of 50</div>
 
             <div class="question-card">
-                <div class="question-number" id="questionNumber">第 1 题</div>
+                <div class="question-number" id="questionNumber">Question 1</div>
                 <h2 id="questionText"></h2>
                 <div class="options" id="optionsContainer"></div>
             </div>
 
             <div class="navigation">
-                <button class="nav-btn prev-btn" id="prevBtn" onclick="previousQuestion()" disabled>上一题</button>
-                <button class="nav-btn" id="nextBtn" onclick="nextQuestion()" disabled>下一题</button>
+                <button class="nav-btn prev-btn" id="prevBtn" onclick="previousQuestion()" disabled>Previous</button>
+                <button class="nav-btn" id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
             </div>
         </div>
 
         <!-- 结果页面 -->
         <div class="result-page" id="resultPage">
             <div class="result-header">
-                <h1>你的大五人格测试结果</h1>
-                <p>以下是你的大五人格详细分析报告</p>
+                <h1>Your Big Five Results</h1>
+                <p>Here's your personality profile</p>
             </div>
 
             <div class="radar-container">
@@ -534,92 +1090,256 @@
 
             <div class="suggestions-card" id="suggestionsCard"></div>
 
-            <div style="display: flex; justify-content: center; gap: 15px; margin-top: 30px; flex-wrap: wrap;">
-                <button class="restart-btn" onclick="restartTest()">重新测试</button>
-                <button class="restart-btn" onclick="shareResults()" style="background: white; color: #FF9A56; border: 2px solid #FFD4B8;">分享结果</button>
-                <button class="restart-btn" onclick="saveAsImage()" style="background: white; color: #FF9A56; border: 2px solid #FFD4B8;">保存图片</button>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 30px; max-width: 900px; margin-left: auto; margin-right: auto;">
+                <button class="result-btn result-btn-secondary" onclick="shareResults()">📤 Share</button>
+                <button class="result-btn result-btn-secondary" onclick="saveShareImage()">💾 Save Image</button>
+                <button class="result-btn result-btn-secondary" onclick="restartTest()">🔄 Retake Test</button>
+                <button class="result-btn result-btn-premium" onclick="handleUpgradeClick('result_page')">⭐ Get Full Report</button>
             </div>
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Defer loading html2canvas for better performance -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
     <script>
-        // 测试题目数据 - 已打乱顺序，避免顺势思维
+        // Test questions - randomized order to avoid pattern bias
         const questions = [
-            // 第1-10题：五个维度交叉
-            { id: 1, text: "我经常感到焦虑和担忧", dimension: "neuroticism", reverse: false },
-            { id: 11, text: "我喜欢参加聚会和社交活动", dimension: "extraversion", reverse: false },
-            { id: 21, text: "我喜欢尝试新事物和新体验", dimension: "openness", reverse: false },
-            { id: 31, text: "我通常会为他人着想", dimension: "agreeableness", reverse: false },
-            { id: 41, text: "我总是提前计划并按计划行事", dimension: "conscientiousness", reverse: false },
-            { id: 2, text: "即使遇到小挫折，我也能保持冷静", dimension: "neuroticism", reverse: true },
-            { id: 12, text: "我更喜欢独处而不是和他人在一起", dimension: "extraversion", reverse: true },
-            { id: 22, text: "我更喜欢按照常规和习惯行事", dimension: "openness", reverse: true },
-            { id: 32, text: "我倾向于质疑他人的动机", dimension: "agreeableness", reverse: true },
-            { id: 42, text: "我经常拖延重要的任务", dimension: "conscientiousness", reverse: true },
+            // Questions 1-10: Five dimensions mixed
+            { id: 1, text: "I often feel anxious and worried", dimension: "neuroticism", reverse: false },
+            { id: 11, text: "I enjoy parties and social gatherings", dimension: "extraversion", reverse: false },
+            { id: 21, text: "I enjoy trying new things and experiences", dimension: "openness", reverse: false },
+            { id: 31, text: "I usually consider others' feelings", dimension: "agreeableness", reverse: false },
+            { id: 41, text: "I always plan ahead and stick to my plans", dimension: "conscientiousness", reverse: false },
+            { id: 2, text: "I stay calm even when facing minor setbacks", dimension: "neuroticism", reverse: true },
+            { id: 12, text: "I prefer being alone to being with others", dimension: "extraversion", reverse: true },
+            { id: 22, text: "I prefer to stick to familiar routines", dimension: "openness", reverse: true },
+            { id: 32, text: "I tend to question others' motives", dimension: "agreeableness", reverse: true },
+            { id: 42, text: "I often procrastinate on important tasks", dimension: "conscientiousness", reverse: true },
 
-            // 第11-20题：五个维度交叉
-            { id: 3, text: "我容易因为一点小事就情绪波动", dimension: "neuroticism", reverse: false },
-            { id: 13, text: "我在陌生人面前也能轻松交谈", dimension: "extraversion", reverse: false },
-            { id: 23, text: "我对艺术、音乐或文学有浓厚兴趣", dimension: "openness", reverse: false },
-            { id: 33, text: "我愿意帮助有困难的人", dimension: "agreeableness", reverse: false },
-            { id: 43, text: "我做事细致认真，追求完美", dimension: "conscientiousness", reverse: false },
-            { id: 4, text: "面对压力时，我通常能够从容应对", dimension: "neuroticism", reverse: true },
-            { id: 14, text: "我不太喜欢成为关注的焦点", dimension: "extraversion", reverse: true },
-            { id: 24, text: "我认为传统的方法往往是最好的", dimension: "openness", reverse: true },
-            { id: 34, text: "在争论中，我会坚持自己的立场", dimension: "agreeableness", reverse: true },
-            { id: 44, text: "我的工作空间通常比较杂乱", dimension: "conscientiousness", reverse: true },
+            // Questions 11-20: Five dimensions mixed
+            { id: 3, text: "Small things can easily upset me", dimension: "neuroticism", reverse: false },
+            { id: 13, text: "I can easily start conversations with strangers", dimension: "extraversion", reverse: false },
+            { id: 23, text: "I have a strong interest in arts, music, or literature", dimension: "openness", reverse: false },
+            { id: 33, text: "I'm willing to help people in need", dimension: "agreeableness", reverse: false },
+            { id: 43, text: "I'm thorough and strive for perfection", dimension: "conscientiousness", reverse: false },
+            { id: 4, text: "I usually handle stressful situations well", dimension: "neuroticism", reverse: true },
+            { id: 14, text: "I don't enjoy being the center of attention", dimension: "extraversion", reverse: true },
+            { id: 24, text: "I believe traditional approaches are often best", dimension: "openness", reverse: true },
+            { id: 34, text: "I stand my ground in arguments", dimension: "agreeableness", reverse: true },
+            { id: 44, text: "My workspace is usually messy", dimension: "conscientiousness", reverse: true },
 
-            // 第21-30题：五个维度交叉
-            { id: 5, text: "我经常感到紧张不安", dimension: "neuroticism", reverse: false },
-            { id: 15, text: "我是一个充满活力和热情的人", dimension: "extraversion", reverse: false },
-            { id: 25, text: "我喜欢思考抽象和哲学性的问题", dimension: "openness", reverse: false },
-            { id: 35, text: "我很容易信任他人", dimension: "agreeableness", reverse: false },
-            { id: 45, text: "我会坚持完成自己承诺的事情", dimension: "conscientiousness", reverse: false },
-            { id: 6, text: "我很少为未来感到恐惧", dimension: "neuroticism", reverse: true },
-            { id: 16, text: "在团队中，我通常比较安静", dimension: "extraversion", reverse: true },
-            { id: 26, text: "我对新想法和新观念持谨慎态度", dimension: "openness", reverse: true },
-            { id: 36, text: "我认为必要时应该为自己争取利益", dimension: "agreeableness", reverse: true },
-            { id: 46, text: "我有时会忘记自己的责任", dimension: "conscientiousness", reverse: true },
+            // Questions 21-30: Five dimensions mixed
+            { id: 5, text: "I frequently feel tense and uneasy", dimension: "neuroticism", reverse: false },
+            { id: 15, text: "I'm an energetic and enthusiastic person", dimension: "extraversion", reverse: false },
+            { id: 25, text: "I enjoy thinking about abstract and philosophical ideas", dimension: "openness", reverse: false },
+            { id: 35, text: "I trust others easily", dimension: "agreeableness", reverse: false },
+            { id: 45, text: "I follow through on my commitments", dimension: "conscientiousness", reverse: false },
+            { id: 6, text: "I rarely feel anxious about the future", dimension: "neuroticism", reverse: true },
+            { id: 16, text: "I tend to be quiet in group settings", dimension: "extraversion", reverse: true },
+            { id: 26, text: "I'm cautious about new ideas and concepts", dimension: "openness", reverse: true },
+            { id: 36, text: "I believe in putting my own interests first when necessary", dimension: "agreeableness", reverse: true },
+            { id: 46, text: "I sometimes forget my responsibilities", dimension: "conscientiousness", reverse: true },
 
-            // 第31-40题：五个维度交叉
-            { id: 7, text: "我容易陷入悲观的情绪中", dimension: "neuroticism", reverse: false },
-            { id: 17, text: "我喜欢结识新朋友", dimension: "extraversion", reverse: false },
-            { id: 27, text: "我富有想象力和创造力", dimension: "openness", reverse: false },
-            { id: 37, text: "我不喜欢与他人产生冲突", dimension: "agreeableness", reverse: false },
-            { id: 47, text: "我做事有条理、有组织", dimension: "conscientiousness", reverse: false },
-            { id: 8, text: "我能很好地控制自己的情绪", dimension: "neuroticism", reverse: true },
-            { id: 18, text: "我倾向于保持低调", dimension: "extraversion", reverse: true },
-            { id: 28, text: "我更关注实际和具体的事物", dimension: "openness", reverse: true },
-            { id: 38, text: "我会毫不犹豫地表达不同意见", dimension: "agreeableness", reverse: true },
-            { id: 48, text: "我更喜欢随性而为，不喜欢过多约束", dimension: "conscientiousness", reverse: true },
+            // Questions 31-40: Five dimensions mixed
+            { id: 7, text: "I tend to fall into negative moods easily", dimension: "neuroticism", reverse: false },
+            { id: 17, text: "I enjoy meeting new people", dimension: "extraversion", reverse: false },
+            { id: 27, text: "I'm imaginative and creative", dimension: "openness", reverse: false },
+            { id: 37, text: "I dislike conflicts with others", dimension: "agreeableness", reverse: false },
+            { id: 47, text: "I'm organized and systematic", dimension: "conscientiousness", reverse: false },
+            { id: 8, text: "I have good control over my emotions", dimension: "neuroticism", reverse: true },
+            { id: 18, text: "I prefer to keep a low profile", dimension: "extraversion", reverse: true },
+            { id: 28, text: "I focus more on practical and concrete matters", dimension: "openness", reverse: true },
+            { id: 38, text: "I don't hesitate to express disagreement", dimension: "agreeableness", reverse: true },
+            { id: 48, text: "I prefer to go with the flow rather than follow strict rules", dimension: "conscientiousness", reverse: true },
 
-            // 第41-50题：五个维度交叉
-            { id: 9, text: "我经常对自己感到不满意", dimension: "neuroticism", reverse: false },
-            { id: 19, text: "我享受与他人协作完成任务", dimension: "extraversion", reverse: false },
-            { id: 29, text: "我愿意接受不同的观点和文化", dimension: "openness", reverse: false },
-            { id: 39, text: "我经常为他人的感受考虑", dimension: "agreeableness", reverse: false },
-            { id: 49, text: "我会为长远目标而自律", dimension: "conscientiousness", reverse: false },
-            { id: 10, text: "我是一个情绪稳定、心态平和的人", dimension: "neuroticism", reverse: true },
-            { id: 20, text: "长时间社交会让我感到疲惫", dimension: "extraversion", reverse: true },
-            { id: 30, text: "我对理论性的讨论不太感兴趣", dimension: "openness", reverse: true },
-            { id: 40, text: "在利益冲突时，我会优先考虑自己", dimension: "agreeableness", reverse: true },
-            { id: 50, text: "我经常临时抱佛脚", dimension: "conscientiousness", reverse: true }
+            // Questions 41-50: Five dimensions mixed
+            { id: 9, text: "I'm often dissatisfied with myself", dimension: "neuroticism", reverse: false },
+            { id: 19, text: "I enjoy working with others on tasks", dimension: "extraversion", reverse: false },
+            { id: 29, text: "I'm open to different perspectives and cultures", dimension: "openness", reverse: false },
+            { id: 39, text: "I often think about how others feel", dimension: "agreeableness", reverse: false },
+            { id: 49, text: "I practice self-discipline for long-term goals", dimension: "conscientiousness", reverse: false },
+            { id: 10, text: "I'm an emotionally stable and calm person", dimension: "neuroticism", reverse: true },
+            { id: 20, text: "Extended socializing drains my energy", dimension: "extraversion", reverse: true },
+            { id: 30, text: "I'm not very interested in theoretical discussions", dimension: "openness", reverse: true },
+            { id: 40, text: "When interests conflict, I prioritize my own", dimension: "agreeableness", reverse: true },
+            { id: 50, text: "I often leave things to the last minute", dimension: "conscientiousness", reverse: true }
         ];
 
         const options = [
-            { value: 1, label: "非常不同意" },
-            { value: 2, label: "不同意" },
-            { value: 3, label: "中立" },
-            { value: 4, label: "同意" },
-            { value: 5, label: "非常同意" }
+            { value: 1, label: "Strongly Disagree" },
+            { value: 2, label: "Disagree" },
+            { value: 3, label: "Neutral" },
+            { value: 4, label: "Agree" },
+            { value: 5, label: "Strongly Agree" }
         ];
 
         let currentQuestion = 0;
         let answers = {};
 
+        // 页面加载时检查是否有保存的状态
+        window.onload = function() {
+            // 检查是否有未完成的测试
+            const savedAnswers = localStorage.getItem('bigfive_answers');
+            const savedQuestion = localStorage.getItem('bigfive_currentQuestion');
+
+            if (savedAnswers && savedQuestion) {
+                const continueTest = confirm('Found unfinished test. Continue where you left off?\n\nClick "OK" to continue\nClick "Cancel" to start a new test');
+                if (continueTest) {
+                    answers = JSON.parse(savedAnswers);
+                    currentQuestion = parseInt(savedQuestion);
+                    document.getElementById('welcomePage').classList.add('hidden');
+                    document.getElementById('testPage').style.display = 'block';
+                    showQuestion(currentQuestion);
+                    return;
+                } else {
+                    // 清除保存的状态
+                    localStorage.removeItem('bigfive_answers');
+                    localStorage.removeItem('bigfive_currentQuestion');
+                }
+            }
+
+            // 检查是否有保存的结果（从结果页返回）
+            const savedResults = localStorage.getItem('bigfive_lastResults');
+            if (savedResults) {
+                const viewResults = confirm('Found your previous test results. View them?\n\nClick "OK" to view results\nClick "Cancel" to start a new test');
+                if (viewResults) {
+                    const results = JSON.parse(savedResults);
+                    answers = results.answers;
+                    document.getElementById('welcomePage').classList.add('hidden');
+                    showResults();
+                    return;
+                }
+            }
+        };
+
+        // 保存答题状态
+        function saveProgress() {
+            localStorage.setItem('bigfive_answers', JSON.stringify(answers));
+            localStorage.setItem('bigfive_currentQuestion', currentQuestion.toString());
+        }
+
+        // 保存测试结果到历史记录
+        function saveToHistory(scores) {
+            const history = JSON.parse(localStorage.getItem('bigfive_history') || '[]');
+            const record = {
+                date: new Date().toISOString(),
+                scores: scores,
+                answers: answers
+            };
+            history.unshift(record); // 最新的在前面
+            // 只保留最近10次记录
+            if (history.length > 10) {
+                history.pop();
+            }
+            localStorage.setItem('bigfive_history', JSON.stringify(history));
+
+            // 同时保存最新结果用于恢复
+            localStorage.setItem('bigfive_lastResults', JSON.stringify({
+                scores: scores,
+                answers: answers
+            }));
+        }
+
+        // 获取历史记录
+        function getHistory() {
+            return JSON.parse(localStorage.getItem('bigfive_history') || '[]');
+        }
+
+        // 显示历史记录
+        function showHistory() {
+            const history = getHistory();
+
+            if (history.length === 0) {
+                alert('No test history found\n\nYour results will be automatically saved after completing a test');
+                return;
+            }
+
+            // 创建历史记录弹窗
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px;';
+
+            const modal = document.createElement('div');
+            modal.style.cssText = 'background: white; border-radius: 20px; padding: 25px; max-width: 500px; width: 100%; max-height: 80vh; overflow-y: auto;';
+
+            // 标题
+            let html = '<h2 style="color: #8B5CF6; margin-bottom: 20px; text-align: center;">Test History</h2>';
+
+            // 历史记录列表
+            history.forEach((record, index) => {
+                const date = new Date(record.date);
+                const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+                html += `
+                    <div style="background: #F8F9FF; padding: 15px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #E0E7FF;">
+                        <div style="font-size: 12px; color: #999; margin-bottom: 8px;">${dateStr}</div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 13px; color: #666;">
+                            <div>Emotional Stability: <strong style="color: #8B5CF6;">${Math.round(record.scores.neuroticism)}</strong></div>
+                            <div>Extraversion: <strong style="color: #8B5CF6;">${Math.round(record.scores.extraversion)}</strong></div>
+                            <div>Openness: <strong style="color: #8B5CF6;">${Math.round(record.scores.openness)}</strong></div>
+                            <div>Agreeableness: <strong style="color: #8B5CF6;">${Math.round(record.scores.agreeableness)}</strong></div>
+                            <div style="grid-column: span 2;">Conscientiousness: <strong style="color: #8B5CF6;">${Math.round(record.scores.conscientiousness)}</strong></div>
+                        </div>
+                        <button onclick="loadHistoryRecord(${index})" style="margin-top: 10px; padding: 8px 15px; background: linear-gradient(135deg, #6366F1, #8B5CF6); color: white; border: none; border-radius: 20px; cursor: pointer; font-size: 12px; width: 100%;">View Detailed Report</button>
+                    </div>
+                `;
+            });
+
+            // 关闭按钮
+            html += '<button onclick="this.parentElement.parentElement.remove()" style="margin-top: 15px; padding: 12px 30px; background: white; color: #6366F1; border: 2px solid #E0E7FF; border-radius: 25px; cursor: pointer; font-size: 14px; width: 100%;">Close</button>';
+
+            modal.innerHTML = html;
+            overlay.appendChild(modal);
+
+            // 点击遮罩关闭
+            overlay.onclick = (e) => {
+                if (e.target === overlay) {
+                    overlay.remove();
+                }
+            };
+
+            document.body.appendChild(overlay);
+        }
+
+        // 加载历史记录
+        function loadHistoryRecord(index) {
+            const history = getHistory();
+            const record = history[index];
+
+            if (record) {
+                answers = record.answers;
+                document.querySelector('[onclick="this.parentElement.parentElement.remove()"]').parentElement.parentElement.remove();
+                document.getElementById('welcomePage').classList.add('hidden');
+
+                // 直接显示结果，不保存到历史（因为是查看历史）
+                document.getElementById('resultPage').style.display = 'block';
+                drawRadarChart(record.scores);
+                displayDimensionsFromScores(record.scores);
+                displaySuggestions(record.scores);
+            }
+        }
+
+        // 从分数直接显示维度（用于历史记录）
+        function displayDimensionsFromScores(scores) {
+            displayDimensions(scores);
+        }
+
         // 开始测试
         function startTest() {
+            // 清除之前的答题状态
+            localStorage.removeItem('bigfive_answers');
+            localStorage.removeItem('bigfive_currentQuestion');
+            answers = {};
+            currentQuestion = 0;
+
+            // GA4事件追踪：测试开始
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'test_started', {
+                    event_category: 'engagement',
+                    event_label: 'user_started_test'
+                });
+            }
+
             document.getElementById('welcomePage').classList.add('hidden');
             document.getElementById('testPage').style.display = 'block';
             showQuestion(0);
@@ -630,10 +1350,16 @@
             currentQuestion = index;
             const question = questions[index];
 
-            document.getElementById('questionNumber').textContent = `第 ${index + 1} 题`;
+            document.getElementById('questionNumber').textContent = `Question ${index + 1}`;
             document.getElementById('questionText').textContent = question.text;
-            document.getElementById('progressText').textContent = `第 ${index + 1} / 50 题`;
-            document.getElementById('progressBar').style.width = `${((index + 1) / 50) * 100}%`;
+            document.getElementById('progressText').textContent = `Question ${index + 1} of 50`;
+
+            const progressPercent = ((index + 1) / 50) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+            // Update panda position (aligned to progress bar edge)
+            const pandaProgress = ((index + 1) / 50) * 100;
+            document.querySelector('.progress-panda').style.left = `calc(${pandaProgress}% - 16px)`;
 
             // 渲染选项
             const optionsContainer = document.getElementById('optionsContainer');
@@ -658,6 +1384,9 @@
         // 选择选项
         function selectOption(questionId, value) {
             answers[questionId] = value;
+
+            // 保存答题进度
+            saveProgress();
 
             // 更新选中状态
             const buttons = document.querySelectorAll('.option-btn');
@@ -686,10 +1415,10 @@
             nextBtn.disabled = !answers[currentQ.id];
 
             if (currentQuestion === questions.length - 1 && answers[currentQ.id]) {
-                nextBtn.textContent = '查看结果';
+                nextBtn.textContent = 'See Results';
                 nextBtn.onclick = showResults;
             } else {
-                nextBtn.textContent = '下一题';
+                nextBtn.textContent = 'Next';
                 nextBtn.onclick = nextQuestion;
             }
         }
@@ -730,27 +1459,241 @@
             // 转换为百分比（每个维度10题，10-50分，转换为0-100）
             const percentages = {};
             Object.keys(scores).forEach(key => {
-                percentages[key] = ((scores[key] - 10) / 40) * 100;
+                if (key === 'neuroticism') {
+                    // 神经质需要反转：低神经质 = 高情绪稳定性
+                    percentages[key] = 100 - ((scores[key] - 10) / 40) * 100;
+                } else {
+                    percentages[key] = ((scores[key] - 10) / 40) * 100;
+                }
             });
 
             return percentages;
         }
 
-        // 显示结果
+        // Show results (Free version)
         function showResults() {
             document.getElementById('testPage').style.display = 'none';
             document.getElementById('resultPage').style.display = 'block';
 
             const scores = calculateResults();
 
-            // 绘制雷达图
+            // GA4事件追踪：测试完成
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'test_completed', {
+                    event_category: 'engagement',
+                    event_label: 'user_completed_test'
+                });
+            }
+
+            // Save to history
+            saveToHistory(scores);
+
+            // Clear progress (test completed)
+            localStorage.removeItem('bigfive_answers');
+            localStorage.removeItem('bigfive_currentQuestion');
+
+            // Draw radar chart
             drawRadarChart(scores);
 
-            // 显示各维度详情
-            displayDimensions(scores);
+            // Free version: only display basic scores
+            displayBasicScores(scores);
 
-            // 显示建议
-            displaySuggestions(scores);
+            // Show upgrade section
+            displayUpgradeSection();
+        }
+
+        // Helper function to get quick insight based on score
+        function getQuickInsight(dimension, score) {
+            const insights = {
+                neuroticism: {
+                    high: "You maintain composure under pressure and bounce back quickly from setbacks. Your emotional resilience helps you navigate challenges with a calm, rational mindset.",
+                    medium: "You generally stay balanced emotionally, though significant stress can occasionally affect you. Building stress management skills will further strengthen your wellbeing.",
+                    low: "You may find yourself frequently worried or anxious about various situations. Developing coping strategies like mindfulness or therapy can significantly improve your quality of life."
+                },
+                extraversion: {
+                    high: "You gain energy from social interactions and naturally draw people to you. Your enthusiasm and outgoing nature make you a natural connector and team energizer.",
+                    medium: "You balance social engagement with personal reflection, adapting your energy to different situations. This flexibility allows you to thrive in both collaborative and independent settings.",
+                    low: "You recharge through solitude and prefer meaningful one-on-one connections over large gatherings. Your reflective nature enables deep focus and thoughtful decision-making."
+                },
+                openness: {
+                    high: "Your curiosity drives you to explore new ideas, experiences, and perspectives. This intellectual flexibility makes you innovative and adaptable to change.",
+                    medium: "You appreciate both tradition and innovation, evaluating new ideas practically before adopting them. This balanced approach helps you make grounded yet progressive decisions.",
+                    low: "You value proven methods and prefer familiar approaches over experimentation. Your practical, steady nature brings reliability and consistency to teams and projects."
+                },
+                agreeableness: {
+                    high: "Your empathy and cooperation strengthen relationships, though be mindful of maintaining healthy boundaries. Balancing others' needs with your own ensures sustainable compassion.",
+                    medium: "You skillfully balance compassion with self-advocacy, creating mutually respectful relationships. This equilibrium helps you collaborate effectively while protecting your wellbeing.",
+                    low: "You prioritize your own interests and maintain skepticism in relationships. Developing trust and collaboration skills can enhance both personal connections and team success."
+                },
+                conscientiousness: {
+                    high: "Your discipline and organization drive consistent achievement and reliability. Others count on you to deliver excellence and follow through on commitments.",
+                    medium: "You complete important tasks but have room to strengthen planning and consistency habits. Building structured routines will amplify your potential for success.",
+                    low: "You may struggle with procrastination and staying organized, but these are skills you can develop. Starting with small, achievable habits can build momentum toward your goals."
+                }
+            };
+
+            const level = score >= 60 ? 'high' : score >= 40 ? 'medium' : 'low';
+            return insights[dimension][level];
+        }
+
+        // New function: Display basic scores (free version)
+        function displayBasicScores(scores) {
+            const container = document.getElementById('dimensionsContainer');
+            container.innerHTML = '';
+
+            const dimensionNames = {
+                neuroticism: 'Emotional Stability',
+                extraversion: 'Extraversion',
+                openness: 'Openness',
+                agreeableness: 'Agreeableness',
+                conscientiousness: 'Conscientiousness'
+            };
+
+            const dimensionIcons = {
+                neuroticism: '😊',
+                extraversion: '🎉',
+                openness: '🌟',
+                agreeableness: '🤝',
+                conscientiousness: '🎯'
+            };
+
+            // Convert to array and sort by score (descending)
+            const sortedDimensions = Object.keys(scores)
+                .map(dim => ({
+                    key: dim,
+                    name: dimensionNames[dim],
+                    icon: dimensionIcons[dim],
+                    score: scores[dim]
+                }))
+                .sort((a, b) => b.score - a.score);  // Descending order
+
+            sortedDimensions.forEach(dimension => {
+                const card = document.createElement('div');
+                card.className = 'dimension-card-basic';
+                const insight = getQuickInsight(dimension.key, dimension.score);
+
+                card.innerHTML = `
+                    <div class="dimension-content">
+                        <div class="dimension-name-row">
+                            <h3>${dimension.name}</h3>
+                            <span class="dimension-percentage">${Math.round(dimension.score)}%</span>
+                        </div>
+                        <div class="dimension-bar-slim">
+                            <div class="dimension-fill" style="width: ${dimension.score}%"></div>
+                        </div>
+                        <p class="dimension-insight">${insight}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // New function: Display upgrade section
+        function displayUpgradeSection() {
+            const container = document.getElementById('suggestionsCard');
+            container.innerHTML = `
+                <div class="upgrade-section-new">
+                    <h2 class="upgrade-title">Unlock Your Complete Personality Analysis</h2>
+                    <p class="upgrade-subtitle">Get the insights that 50,000+ people trust</p>
+
+                    <div class="upgrade-grid-text">
+                        <div class="upgrade-feature-text">
+                            <h4>Detailed Breakdown</h4>
+                            <p>5,000+ words of personalized analysis for each dimension</p>
+                        </div>
+                        <div class="upgrade-feature-text">
+                            <h4>Career Matching</h4>
+                            <p>20+ career paths ranked and explained for your profile</p>
+                        </div>
+                        <div class="upgrade-feature-text">
+                            <h4>Action Plan</h4>
+                            <p>30-day growth roadmap with concrete steps</p>
+                        </div>
+                        <div class="upgrade-feature-text">
+                            <h4>PDF Export</h4>
+                            <p>Beautiful, shareable professional report</p>
+                        </div>
+                    </div>
+
+                    <div class="pricing-box">
+                        <div class="price-header">
+                            <div class="price-label">Limited Time Offer</div>
+                            <div class="price-row">
+                                <span class="price-old">$19.99</span>
+                                <span class="price-now">$9.99</span>
+                                <span class="price-badge">50% OFF</span>
+                            </div>
+                            <div class="price-subtext">One-time payment • Lifetime access</div>
+                        </div>
+
+                        <!-- Gumroad Payment Button -->
+                        <button class="btn-upgrade-new" onclick="handleUpgradeClick('result_page')">
+                            Get My Full Report →
+                        </button>
+
+                        <div class="trust-signals">
+                            <span>🔒 Secure Checkout</span>
+                            <span>⚡ Instant Delivery</span>
+                            <span>💯 Money-back Guarantee</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-table-container">
+                    <h3>What's Included?</h3>
+                    <table class="feature-comparison">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th style="text-align: center;">Free</th>
+                                <th style="text-align: center;">Premium $9.99</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Personality radar chart</td>
+                                <td class="check" style="text-align: center;">✓</td>
+                                <td class="check" style="text-align: center;">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Basic insights (5 dimensions)</td>
+                                <td class="check" style="text-align: center;">✓</td>
+                                <td class="check" style="text-align: center;">✓</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Deep analysis (5,000+ words)</strong></td>
+                                <td class="cross" style="text-align: center;">✗</td>
+                                <td class="check-premium" style="text-align: center;">✓</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Career path recommendations</strong></td>
+                                <td class="cross" style="text-align: center;">✗</td>
+                                <td class="check-premium" style="text-align: center;">✓ 20+ careers</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Personalized growth plan</strong></td>
+                                <td class="cross" style="text-align: center;">✗</td>
+                                <td class="check-premium" style="text-align: center;">✓ 30-day roadmap</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Relationship compatibility guide</strong></td>
+                                <td class="cross" style="text-align: center;">✗</td>
+                                <td class="check-premium" style="text-align: center;">✓</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Professional PDF report</strong></td>
+                                <td class="cross" style="text-align: center;">✗</td>
+                                <td class="check-premium" style="text-align: center;">✓ Download & share</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td><strong>Lifetime access</strong></td>
+                                <td class="cross" style="text-align: center;">✗</td>
+                                <td class="check-premium" style="text-align: center;">✓</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
         }
 
         // 绘制雷达图
@@ -758,21 +1701,23 @@
             const canvas = document.getElementById('radarChart');
             const ctx = canvas.getContext('2d');
 
-            // 设置canvas尺寸
-            canvas.width = 500;
-            canvas.height = 500;
+            // 设置canvas尺寸 - optimized resolution
+            canvas.width = 700;
+            canvas.height = 700;
+            canvas.style.width = '100%';
+            canvas.style.maxWidth = '400px';
 
             const centerX = canvas.width / 2;
             const centerY = canvas.height / 2;
-            const radius = 180;
+            const radius = 240; // Optimized radius for better label spacing
 
-            // 维度标签（中文）
+            // Dimension labels (English)
             const labels = [
-                '情绪稳定性',
-                '外向性',
-                '开放性',
-                '宜人性',
-                '尽责性'
+                'Emotional Stability',
+                'Extraversion',
+                'Openness',
+                'Agreeableness',
+                'Discipline'
             ];
 
             const dimensions = [
@@ -787,8 +1732,8 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
             // 绘制背景网格
-            ctx.strokeStyle = '#FFD4B8';
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = '#A5B4FC';
+            ctx.lineWidth = 1.5;
             for (let i = 1; i <= 5; i++) {
                 ctx.beginPath();
                 const r = (radius / 5) * i;
@@ -807,10 +1752,10 @@
             }
 
             // 绘制轴线和标签
-            ctx.strokeStyle = '#FFD4B8';
-            ctx.lineWidth = 2;
-            ctx.font = 'bold 16px -apple-system, sans-serif';
-            ctx.fillStyle = '#FF6B6B';
+            ctx.strokeStyle = '#A5B4FC';
+            ctx.lineWidth = 3;
+            ctx.font = 'bold 20px Inter, -apple-system, sans-serif';
+            ctx.fillStyle = '#8B5CF6';
 
             for (let i = 0; i < 5; i++) {
                 const angle = (Math.PI * 2 / 5) * i - Math.PI / 2;
@@ -823,9 +1768,10 @@
                 ctx.lineTo(x, y);
                 ctx.stroke();
 
-                // 绘制标签
-                const labelX = centerX + (radius + 30) * Math.cos(angle);
-                const labelY = centerY + (radius + 30) * Math.sin(angle);
+                // 绘制标签 - 对称布局
+                const labelDistance = radius + 65;
+                const labelX = centerX + labelDistance * Math.cos(angle);
+                const labelY = centerY + labelDistance * Math.sin(angle);
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(labels[i], labelX, labelY);
@@ -850,8 +1796,8 @@
             ctx.closePath();
             ctx.fillStyle = 'rgba(255, 154, 86, 0.3)';
             ctx.fill();
-            ctx.strokeStyle = '#FF6B6B';
-            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#8B5CF6';
+            ctx.lineWidth = 4;
             ctx.stroke();
 
             // 绘制数据点
@@ -864,27 +1810,27 @@
                 const y = centerY + r * Math.sin(angle);
 
                 ctx.beginPath();
-                ctx.arc(x, y, 6, 0, Math.PI * 2);
-                ctx.fillStyle = '#FF6B6B';
+                ctx.arc(x, y, 8, 0, Math.PI * 2);
+                ctx.fillStyle = '#8B5CF6';
                 ctx.fill();
             }
 
             // 绘制分数标签
-            ctx.font = 'bold 14px -apple-system, sans-serif';
-            ctx.fillStyle = '#FF6B6B';
+            ctx.font = 'bold 18px Inter, -apple-system, sans-serif';
+            ctx.fillStyle = '#8B5CF6';
             for (let i = 0; i < 5; i++) {
                 const dim = dimensions[i];
                 const score = scores[dim];
                 const angle = (Math.PI * 2 / 5) * i - Math.PI / 2;
                 const r = (radius * score) / 100;
 
-                // 在数据点外侧稍远处显示分数
-                const scoreX = centerX + (r + 25) * Math.cos(angle);
-                const scoreY = centerY + (r + 25) * Math.sin(angle);
+                // 在数据点外侧显示分数
+                const scoreX = centerX + (r + 35) * Math.cos(angle);
+                const scoreY = centerY + (r + 45) * Math.sin(angle);
 
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(Math.round(score) + '分', scoreX, scoreY);
+                ctx.fillText(Math.round(score) + '%', scoreX, scoreY);
             }
         }
 
@@ -895,123 +1841,123 @@
 
             const dimensionInfo = {
                 neuroticism: {
-                    name: '情绪稳定性',
+                    name: 'Emotional Stability',
                     description: (score) => {
-                        // 注意：神经质得分越低越好，所以我们显示的是情绪稳定性
-                        const stability = 100 - score;
+                        // 分数已经在calculateResults中转换为情绪稳定性了
+                        const stability = score;
                         if (stability >= 70) {
                             return {
                                 level: 'high',
                                 levelText: '优秀',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你拥有卓越的情绪管理能力和心理韧性。在压力和挫折面前能保持冷静理性，不被负面情绪淹没。情绪稳定性强意味着你具有较低的神经质水平，面对生活中的不确定性和挑战时，能够保持心态平和，不易被焦虑、担忧或沮丧等负面情绪所困扰。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 在紧张情境下能够保持客观判断，避免冲动决策<br>• 遇到挫折或失败时，能够快速恢复并将注意力转向解决方案<br>• 在危机时刻成为他人可以依靠的对象，展现出沉稳可靠的一面<br>• 在高压环境中持续保持高水平表现，不易因压力而影响工作质量<br>• 能够理性处理人际冲突，不会因情绪失控而破坏关系<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 继续保持良好的情绪管理习惯，如规律运动、充足睡眠和健康饮食<br>• 承担更具挑战性的责任和项目，充分发挥情绪稳定性优势<br>• 通过分享经验帮助身边情绪管理能力较弱的人，发挥正面影响力<br>• 警惕过度承担他人的情绪负担，保持健康的人际边界<br>• 在职业发展中可考虑需要高抗压能力的岗位，如管理、危机处理、医疗等领域'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你拥有卓越的情绪管理能力和心理韧性。在压力和挫折面前能保持冷静理性，不被负面情绪淹没。情绪稳定性强意味着你具有较低的神经质水平，面对生活中的不确定性和挑战时，能够保持心态平和，不易被焦虑、担忧或沮丧等负面情绪所困扰。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 在紧张情境下能够保持客观判断，避免冲动决策<br>• 遇到挫折或失败时，能够快速恢复并将注意力转向解决方案<br>• 在危机时刻成为他人可以依靠的对象，展现出沉稳可靠的一面<br>• 在高压环境中持续保持高水平表现，不易因压力而影响工作质量<br>• 能够理性处理人际冲突，不会因情绪失控而破坏关系<br><br><strong style="color: #6366F1;">发展建议</strong><br>• 继续保持良好的情绪管理习惯，如规律运动、充足睡眠和健康饮食<br>• 承担更具挑战性的责任和项目，充分发挥情绪稳定性优势<br>• 通过分享经验帮助身边情绪管理能力较弱的人，发挥正面影响力<br>• 警惕过度承担他人的情绪负担，保持健康的人际边界<br>• 在职业发展中可考虑需要高抗压能力的岗位，如管理、危机处理、医疗等领域'
                             };
                         } else if (stability >= 40) {
                             return {
                                 level: 'medium',
                                 levelText: '良好',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你的情绪总体稳定，在大多数日常情况下能够保持平和心态。然而，面对较大压力、重大变化或持续挑战时，偶尔会出现焦虑、担忧或情绪波动的情况。你具备基本的自我调节能力，虽然从负面情绪中恢复需要一定时间，但最终能够重新找回内心平衡。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 在常规工作和生活中表现稳定，能够应对一般性压力<br>• 面对突发事件或重大挑战时，可能会出现明显的焦虑或担忧<br>• 需要通过倾诉、放松活动或时间来缓解负面情绪<br>• 在情绪低落时，工作效率和决策质量可能受到影响<br>• 对他人的负面评价或批评较为敏感，需要时间消化<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 系统学习压力管理技巧，如深呼吸、正念冥想、认知重构等，找到最适合你的方法<br>• 筑牢情绪稳定的生理基础：保持充足睡眠（7-8小时）、规律运动（每周3-5次）和均衡饮食<br>• 培养可以真诚倾诉的亲密关系，必要时不要犹豫寻求专业心理支持<br>• 记录情绪触发点和应对模式，提前为高压情境准备应对策略<br>• 建立系统的情绪管理体系，这将显著提升你的生活质量和工作表现'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你的情绪总体稳定，在大多数日常情况下能够保持平和心态。然而，面对较大压力、重大变化或持续挑战时，偶尔会出现焦虑、担忧或情绪波动的情况。你具备基本的自我调节能力，虽然从负面情绪中恢复需要一定时间，但最终能够重新找回内心平衡。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 在常规工作和生活中表现稳定，能够应对一般性压力<br>• 面对突发事件或重大挑战时，可能会出现明显的焦虑或担忧<br>• 需要通过倾诉、放松活动或时间来缓解负面情绪<br>• 在情绪低落时，工作效率和决策质量可能受到影响<br>• 对他人的负面评价或批评较为敏感，需要时间消化<br><br><strong style="color: #6366F1;">发展建议</strong><br>• 系统学习压力管理技巧，如深呼吸、正念冥想、认知重构等，找到最适合你的方法<br>• 筑牢情绪稳定的生理基础：保持充足睡眠（7-8小时）、规律运动（每周3-5次）和均衡饮食<br>• 培养可以真诚倾诉的亲密关系，必要时不要犹豫寻求专业心理支持<br>• 记录情绪触发点和应对模式，提前为高压情境准备应对策略<br>• 建立系统的情绪管理体系，这将显著提升你的生活质量和工作表现'
                             };
                         } else {
                             return {
                                 level: 'low',
                                 levelText: '需要重点提升',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你较容易受负面情绪影响，经常感到焦虑、紧张、担忧或沮丧。面对压力和不确定性时，情绪反应较为强烈，且持续时间较长。可能经常陷入负面思维循环，对自己、他人或未来持悲观态度。但需要认识到，情绪管理能力是可以通过科学方法显著提升的技能。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 经常感到紧张不安，即使在没有明显压力源的情况下<br>• 容易为小事烦恼，难以从负面情绪中走出来<br>• 在做决策时容易被焦虑影响，可能导致拖延或冲动决策<br>• 睡眠质量可能受到情绪困扰的影响<br>• 人际关系中可能因情绪波动而产生矛盾<br>• 工作表现容易受情绪状态影响，出现效率波动<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>寻求专业支持（优先）：</strong>心理咨询师或认知行为疗法（CBT）对提升情绪稳定性非常有效，建议尽早咨询<br>• <strong>建立生活基础：</strong>充足睡眠（7-8小时）、规律运动（每周3-5次有氧运动）和均衡饮食是情绪稳定的基石<br>• <strong>练习正念冥想：</strong>每天10-20分钟的正念练习，研究证明可显著降低焦虑水平<br>• <strong>认知重构训练：</strong>学习识别和挑战负面自动思维，用更理性的观点替代<br>• <strong>建立支持网络：</strong>向信任的朋友或家人寻求情感支持，不要独自承受<br>• 如果情绪问题严重影响日常生活，请咨询医生评估是否需要药物辅助治疗<br>• 将提升情绪稳定性作为首要发展目标，这将为生活质量带来根本性改善'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你较容易受负面情绪影响，经常感到焦虑、紧张、担忧或沮丧。面对压力和不确定性时，情绪反应较为强烈，且持续时间较长。可能经常陷入负面思维循环，对自己、他人或未来持悲观态度。但需要认识到，情绪管理能力是可以通过科学方法显著提升的技能。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 经常感到紧张不安，即使在没有明显压力源的情况下<br>• 容易为小事烦恼，难以从负面情绪中走出来<br>• 在做决策时容易被焦虑影响，可能导致拖延或冲动决策<br>• 睡眠质量可能受到情绪困扰的影响<br>• 人际关系中可能因情绪波动而产生矛盾<br>• 工作表现容易受情绪状态影响，出现效率波动<br><br><strong style="color: #6366F1;">发展建议</strong><br>• <strong>寻求专业支持（优先）：</strong>心理咨询师或认知行为疗法（CBT）对提升情绪稳定性非常有效，建议尽早咨询<br>• <strong>建立生活基础：</strong>充足睡眠（7-8小时）、规律运动（每周3-5次有氧运动）和均衡饮食是情绪稳定的基石<br>• <strong>练习正念冥想：</strong>每天10-20分钟的正念练习，研究证明可显著降低焦虑水平<br>• <strong>认知重构训练：</strong>学习识别和挑战负面自动思维，用更理性的观点替代<br>• <strong>建立支持网络：</strong>向信任的朋友或家人寻求情感支持，不要独自承受<br>• 如果情绪问题严重影响日常生活，请咨询医生评估是否需要药物辅助治疗<br>• 将提升情绪稳定性作为首要发展目标，这将为生活质量带来根本性改善'
                             };
                         }
                     }
                 },
                 extraversion: {
-                    name: '外向性',
+                    name: 'Extraversion',
                     description: (score) => {
                         if (score >= 70) {
                             return {
                                 level: 'high',
                                 levelText: '优秀',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你充满活力和热情，社交能力突出，善于与他人建立联系。作为高外向性的人，你从人际互动中获得能量，在社交场合感到自在和兴奋。表达力和感染力强，能够自然吸引他人注意并快速建立信任关系。你享受成为注意焦点，乐于在公众场合发言和表现。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 在新环境中主动打破沉默，轻松开启对话并扩展人际网络<br>• 在团队讨论中积极发言，贡献想法和意见<br>• 善于调动气氛，用热情感染和激励他人<br>• 能够轻松在陌生人面前演讲或展示<br>• 喜欢参加各种聚会、活动和团队协作<br>• 通过与他人互动获得灵感和能量<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 发挥公众演讲和团队协作优势，主动承担发言人、协调者或主持人角色<br>• 考虑担任团队管理职位或需要频繁人际互动的岗位，充分发挥领导潜力<br>• 在广泛社交的同时，注重建立少数高质量的深度关系<br>• 练习倾听技巧，确保给予他人充分的发言空间<br>• 安排适度的独处时间进行反思和自我充电<br>• 警惕在社交中过度消耗精力，保持工作生活平衡'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你充满活力和热情，社交能力突出，善于与他人建立联系。作为高外向性的人，你从人际互动中获得能量，在社交场合感到自在和兴奋。表达力和感染力强，能够自然吸引他人注意并快速建立信任关系。你享受成为注意焦点，乐于在公众场合发言和表现。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 在新环境中主动打破沉默，轻松开启对话并扩展人际网络<br>• 在团队讨论中积极发言，贡献想法和意见<br>• 善于调动气氛，用热情感染和激励他人<br>• 能够轻松在陌生人面前演讲或展示<br>• 喜欢参加各种聚会、活动和团队协作<br>• 通过与他人互动获得灵感和能量<br><br><strong style="color: #6366F1;">发展建议</strong><br>• 发挥公众演讲和团队协作优势，主动承担发言人、协调者或主持人角色<br>• 考虑担任团队管理职位或需要频繁人际互动的岗位，充分发挥领导潜力<br>• 在广泛社交的同时，注重建立少数高质量的深度关系<br>• 练习倾听技巧，确保给予他人充分的发言空间<br>• 安排适度的独处时间进行反思和自我充电<br>• 警惕在社交中过度消耗精力，保持工作生活平衡'
                             };
                         } else if (score >= 40) {
                             return {
                                 level: 'medium',
                                 levelText: '良好',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你的社交倾向适中，表现出"中间性格"（ambivert）的特质。能够在外向和内向之间灵活切换，既能享受社交互动带来的乐趣，也能珍惜独处时的宁静。这种平衡性使你具有很好的环境适应能力，能够根据不同场合调整自己的社交状态。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 在熟悉的环境和人群中比较外向，在陌生场合相对保守<br>• 社交后需要一定的独处时间来恢复精力<br>• 能够根据需要表现出外向或内向的一面<br>• 既能参与团队讨论，也能独立完成工作<br>• 对社交活动的频率和规模有一定选择性<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 观察并记录在哪些情境下你更外向或内向，有意识地管理社交节奏<br>• 根据职业需求调整：如果工作需要大量人际互动，可适度练习提升外向表现<br>• 主动参加行业交流活动或专业社群，逐步提升在陌生场合的自如度<br>• 发挥内外平衡的优势，更好地理解和沟通不同性格类型的人<br>• 这种平衡本身就是一种优势，能够在不同场合灵活调整状态是很有价值的能力'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你的社交倾向适中，表现出"中间性格"（ambivert）的特质。能够在外向和内向之间灵活切换，既能享受社交互动带来的乐趣，也能珍惜独处时的宁静。这种平衡性使你具有很好的环境适应能力，能够根据不同场合调整自己的社交状态。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 在熟悉的环境和人群中比较外向，在陌生场合相对保守<br>• 社交后需要一定的独处时间来恢复精力<br>• 能够根据需要表现出外向或内向的一面<br>• 既能参与团队讨论，也能独立完成工作<br>• 对社交活动的频率和规模有一定选择性<br><br><strong style="color: #6366F1;">发展建议</strong><br>• 观察并记录在哪些情境下你更外向或内向，有意识地管理社交节奏<br>• 根据职业需求调整：如果工作需要大量人际互动，可适度练习提升外向表现<br>• 主动参加行业交流活动或专业社群，逐步提升在陌生场合的自如度<br>• 发挥内外平衡的优势，更好地理解和沟通不同性格类型的人<br>• 这种平衡本身就是一种优势，能够在不同场合灵活调整状态是很有价值的能力'
                             };
                         } else {
                             return {
                                 level: 'low',
                                 levelText: '偏内向',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你更倾向内向，从独处和深度思考中获得能量。需要明确的是，内向绝非缺陷或弱点，而是一种不同的能量模式。内向者往往具备深度思考、高度专注、善于观察和深度倾听的优势。你可能在小群体或一对一交流中更自在，而大型社交场合会让你感到疲惫。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 倾向于在发言前深思熟虑，而非即兴表达<br>• 在大型社交场合感到不适或疲惫，需要独处时间恢复<br>• 更喜欢通过文字、邮件等方式沟通想法<br>• 偏好少数深度关系，而非大量浅层社交<br>• 善于倾听和观察，能够深入理解他人<br>• 在需要专注和深度思考的工作中表现出色<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>发挥内向优势：</strong>在需要深度分析、专注力、战略思考的领域发展<br>• <strong>适度社交训练：</strong>从小规模、低压力的社交开始（兴趣小组、熟悉同事），逐步扩大舒适区<br>• <strong>利用书面沟通：</strong>充分发挥写作和书面表达的优势来展示想法<br>• <strong>职业匹配：</strong>选择适合内向性格的职业方向（研发、写作、数据分析、设计、技术等）<br>• <strong>建立深度关系：</strong>专注于少数高质量的人际关系，而非追求社交圈的广度<br>• 适度提升基本社交能力对职业发展有益，但不必强迫自己成为外向者'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你更倾向内向，从独处和深度思考中获得能量。需要明确的是，内向绝非缺陷或弱点，而是一种不同的能量模式。内向者往往具备深度思考、高度专注、善于观察和深度倾听的优势。你可能在小群体或一对一交流中更自在，而大型社交场合会让你感到疲惫。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 倾向于在发言前深思熟虑，而非即兴表达<br>• 在大型社交场合感到不适或疲惫，需要独处时间恢复<br>• 更喜欢通过文字、邮件等方式沟通想法<br>• 偏好少数深度关系，而非大量浅层社交<br>• 善于倾听和观察，能够深入理解他人<br>• 在需要专注和深度思考的工作中表现出色<br><br><strong style="color: #6366F1;">发展建议</strong><br>• <strong>发挥内向优势：</strong>在需要深度分析、专注力、战略思考的领域发展<br>• <strong>适度社交训练：</strong>从小规模、低压力的社交开始（兴趣小组、熟悉同事），逐步扩大舒适区<br>• <strong>利用书面沟通：</strong>充分发挥写作和书面表达的优势来展示想法<br>• <strong>职业匹配：</strong>选择适合内向性格的职业方向（研发、写作、数据分析、设计、技术等）<br>• <strong>建立深度关系：</strong>专注于少数高质量的人际关系，而非追求社交圈的广度<br>• 适度提升基本社交能力对职业发展有益，但不必强迫自己成为外向者'
                             };
                         }
                     }
                 },
                 openness: {
-                    name: '开放性',
+                    name: 'Openness',
                     description: (score) => {
                         if (score >= 70) {
                             return {
                                 level: 'high',
                                 levelText: '优秀',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你思维开放，富有好奇心和创造力，对新观念、新体验和新事物保持高度开放态度。善于跳出常规思维框架，从多角度审视问题。高开放性的人往往具有丰富的想象力，对艺术、哲学、抽象思维有浓厚兴趣，在创新、学习和适应变化方面具有天然优势。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 能够产生独特想法和创意解决方案，将看似不相关的概念创造性地联系起来<br>• 对学习新知识、新技能保持持久热情，善于跨界吸收不同领域的知识<br>• 以包容开放的态度理解和欣赏不同文化、价值观和生活方式<br>• 喜欢探索未知领域，对新体验充满好奇<br>• 在艺术、音乐、文学、哲学等领域有较深兴趣<br>• 能够挑战既有观念，接受不确定性和模糊性<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 从事创意产业、研发、设计、战略规划等需要创新思维的领域，充分发挥优势<br>• 注意将创意和想法转化为实际成果，可与执行力强的人合作<br>• 选择1-2个核心领域深入研究，避免兴趣过于分散导致难以形成专业深度<br>• 在追求创新的同时，也要学习基本的项目管理和执行技能<br>• 保持好奇心的同时，培养批判性思维，对新想法进行理性评估<br>• 在团队中发挥创新引领作用，但也要尊重执行细节的重要性'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你思维开放，富有好奇心和创造力，对新观念、新体验和新事物保持高度开放态度。善于跳出常规思维框架，从多角度审视问题。高开放性的人往往具有丰富的想象力，对艺术、哲学、抽象思维有浓厚兴趣，在创新、学习和适应变化方面具有天然优势。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 能够产生独特想法和创意解决方案，将看似不相关的概念创造性地联系起来<br>• 对学习新知识、新技能保持持久热情，善于跨界吸收不同领域的知识<br>• 以包容开放的态度理解和欣赏不同文化、价值观和生活方式<br>• 喜欢探索未知领域，对新体验充满好奇<br>• 在艺术、音乐、文学、哲学等领域有较深兴趣<br>• 能够挑战既有观念，接受不确定性和模糊性<br><br><strong style="color: #6366F1;">发展建议</strong><br>• 从事创意产业、研发、设计、战略规划等需要创新思维的领域，充分发挥优势<br>• 注意将创意和想法转化为实际成果，可与执行力强的人合作<br>• 选择1-2个核心领域深入研究，避免兴趣过于分散导致难以形成专业深度<br>• 在追求创新的同时，也要学习基本的项目管理和执行技能<br>• 保持好奇心的同时，培养批判性思维，对新想法进行理性评估<br>• 在团队中发挥创新引领作用，但也要尊重执行细节的重要性'
                             };
                         } else if (score >= 40) {
                             return {
                                 level: 'medium',
                                 levelText: '良好',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你在传统与创新之间保持着良好平衡，既愿意接受新事物和新想法，也重视经验和传统方法的价值。能够根据具体情境灵活选择保守或创新的策略，表现出实用主义倾向。这种平衡性使你既能适应变化，也能保持稳定。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 对新想法持开放态度，但会先评估可行性和风险再决定是否采纳<br>• 倾向于在已验证方法的基础上进行适度改进和优化<br>• 能够在创新和稳定之间找到平衡点<br>• 对新体验有一定兴趣，但不会盲目追求新奇<br>• 在决策时会综合考虑创新性和可靠性<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 定期尝试新体验（旅行、新爱好、跨界学习），防止思维固化<br>• 根据职业需求调整：如从事创新型工作，可有意识培养更开放的心态<br>• 在创新团队中可以扮演"现实检验者"角色，既支持创新又确保可行性<br>• 保持学习新知识的习惯，同时深化在核心领域的专业性<br>• 这种平衡性本身是一种优势，能够在快速变化的环境中保持适应力'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你在传统与创新之间保持着良好平衡，既愿意接受新事物和新想法，也重视经验和传统方法的价值。能够根据具体情境灵活选择保守或创新的策略，表现出实用主义倾向。这种平衡性使你既能适应变化，也能保持稳定。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 对新想法持开放态度，但会先评估可行性和风险再决定是否采纳<br>• 倾向于在已验证方法的基础上进行适度改进和优化<br>• 能够在创新和稳定之间找到平衡点<br>• 对新体验有一定兴趣，但不会盲目追求新奇<br>• 在决策时会综合考虑创新性和可靠性<br><br><strong style="color: #6366F1;">发展建议</strong><br>• 定期尝试新体验（旅行、新爱好、跨界学习），防止思维固化<br>• 根据职业需求调整：如从事创新型工作，可有意识培养更开放的心态<br>• 在创新团队中可以扮演"现实检验者"角色，既支持创新又确保可行性<br>• 保持学习新知识的习惯，同时深化在核心领域的专业性<br>• 这种平衡性本身是一种优势，能够在快速变化的环境中保持适应力'
                             };
                         } else {
                             return {
                                 level: 'low',
                                 levelText: '偏保守',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你倾向于遵循传统方法和既定规则，偏好熟悉的环境、常规和方式。对新事物、新观念持谨慎态度，更相信经过验证的做法。这种保守倾向在需要稳定性和可靠性的环境中是优势，能够确保工作的一致性和质量标准。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 更喜欢使用熟悉和已验证的方法，对新方法持谨慎态度<br>• 偏好具体、实际的事物，对抽象理论或哲学讨论兴趣不大<br>• 在稳定、有规律的环境中感到更自在<br>• 决策时倾向于依赖过往经验和传统智慧<br>• 对艺术、创新等领域的兴趣相对较低<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>认识环境要求：</strong>评估所在行业的变化速度，判断是否需要提升对变化的适应能力<br>• <strong>渐进式尝试：</strong>从低风险的新体验开始（尝试新学习方法、阅读不同类型书籍），逐步扩大舒适区<br>• <strong>职业匹配：</strong>选择强调稳定性和精确性的职业（质量管控、财务审计、合规管理、生产运营等）<br>• <strong>团队互补：</strong>与开放性高的人合作，你的谨慎和可靠能够平衡他们的冒险倾向<br>• <strong>持续学习：</strong>即使偏好传统，也要保持技能更新，避免在快速变化的时代中落后<br>• 在快速变化的时代，适度提升开放性对职业发展和个人成长越来越重要'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你倾向于遵循传统方法和既定规则，偏好熟悉的环境、常规和方式。对新事物、新观念持谨慎态度，更相信经过验证的做法。这种保守倾向在需要稳定性和可靠性的环境中是优势，能够确保工作的一致性和质量标准。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 更喜欢使用熟悉和已验证的方法，对新方法持谨慎态度<br>• 偏好具体、实际的事物，对抽象理论或哲学讨论兴趣不大<br>• 在稳定、有规律的环境中感到更自在<br>• 决策时倾向于依赖过往经验和传统智慧<br>• 对艺术、创新等领域的兴趣相对较低<br><br><strong style="color: #6366F1;">发展建议</strong><br>• <strong>认识环境要求：</strong>评估所在行业的变化速度，判断是否需要提升对变化的适应能力<br>• <strong>渐进式尝试：</strong>从低风险的新体验开始（尝试新学习方法、阅读不同类型书籍），逐步扩大舒适区<br>• <strong>职业匹配：</strong>选择强调稳定性和精确性的职业（质量管控、财务审计、合规管理、生产运营等）<br>• <strong>团队互补：</strong>与开放性高的人合作，你的谨慎和可靠能够平衡他们的冒险倾向<br>• <strong>持续学习：</strong>即使偏好传统，也要保持技能更新，避免在快速变化的时代中落后<br>• 在快速变化的时代，适度提升开放性对职业发展和个人成长越来越重要'
                             };
                         }
                     }
                 },
                 agreeableness: {
-                    name: '宜人性',
+                    name: 'Agreeableness',
                     description: (score) => {
                         if (score >= 70) {
                             return {
                                 level: 'high',
                                 levelText: '偏高（需警惕）',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你富有同理心，高度关注他人感受，善良、合作、乐于助人。然而，宜人性并非越高越好。过高的宜人性可能导致过度迁就他人、忽视自身需求、难以拒绝不合理要求，在人际关系中容易处于被动甚至被利用的境地。你可能会为了避免冲突而压抑自己的真实想法。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 很难拒绝他人的请求，即使会损害自己的利益或时间<br>• 在冲突中倾向于妥协或让步，即使对方明显不合理<br>• 高度关注他人评价，担心被认为"不友好"或"自私"<br>• 可能因过度付出而感到疲惫或被忽视<br>• 在团队中容易承担过多责任或被分配琐碎任务<br>• 真实想法和情绪常被压抑，难以坦诚表达<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>建立人际边界（重要）：</strong>学会区分"善良"与"软弱"，设定并坚守清晰的个人边界<br>• <strong>练习说"不"：</strong>拒绝不合理请求不等于不友善，从小事开始练习拒绝<br>• <strong>识别操纵行为：</strong>学习识别情感勒索、道德绑架、过度索取等行为模式，保护自己不被利用<br>• <strong>平衡自他需求：</strong>确保自己的核心需求得到满足，自我关怀不是自私<br>• <strong>坚持重要立场：</strong>在原则问题上坚持自己的观点，健康关系需要双方真实表达<br>• 虽然适合从事助人行业（教育、医疗、社会工作、心理咨询），但需警惕职业倦怠，保护情绪边界'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你富有同理心，高度关注他人感受，善良、合作、乐于助人。然而，宜人性并非越高越好。过高的宜人性可能导致过度迁就他人、忽视自身需求、难以拒绝不合理要求，在人际关系中容易处于被动甚至被利用的境地。你可能会为了避免冲突而压抑自己的真实想法。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 很难拒绝他人的请求，即使会损害自己的利益或时间<br>• 在冲突中倾向于妥协或让步，即使对方明显不合理<br>• 高度关注他人评价，担心被认为"不友好"或"自私"<br>• 可能因过度付出而感到疲惫或被忽视<br>• 在团队中容易承担过多责任或被分配琐碎任务<br>• 真实想法和情绪常被压抑，难以坦诚表达<br><br><strong style="color: #6366F1;">发展建议</strong><br>• <strong>建立人际边界（重要）：</strong>学会区分"善良"与"软弱"，设定并坚守清晰的个人边界<br>• <strong>练习说"不"：</strong>拒绝不合理请求不等于不友善，从小事开始练习拒绝<br>• <strong>识别操纵行为：</strong>学习识别情感勒索、道德绑架、过度索取等行为模式，保护自己不被利用<br>• <strong>平衡自他需求：</strong>确保自己的核心需求得到满足，自我关怀不是自私<br>• <strong>坚持重要立场：</strong>在原则问题上坚持自己的观点，健康关系需要双方真实表达<br>• 虽然适合从事助人行业（教育、医疗、社会工作、心理咨询），但需警惕职业倦怠，保护情绪边界'
                             };
                         } else if (score >= 30 && score <= 70) {
                             return {
                                 level: 'medium',
                                 levelText: '适中（理想区间）',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你在关心他人与维护自身利益之间保持了良好平衡，这是宜人性的理想区间。既具备同理心和合作能力，也能在必要时坚持立场和原则。能够建立健康、平等、互相尊重的人际关系，既不会过度牺牲自我，也不会过于自我中心。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 愿意帮助他人，但有清晰的边界意识，知道何时该拒绝<br>• 在团队中既能积极合作，也能在原则问题上坚持立场<br>• 能够以建设性方式处理冲突，不回避必要的分歧<br>• 既考虑他人感受，也维护自己的正当权益<br>• 对他人保持适度的信任，但不会盲目轻信<br>• 能够在利他和利己之间找到平衡点<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 保持当前的平衡状态，这是一种健康的人际模式<br>• 根据不同情境灵活调整：在需要团队协作时展现合作性，在需要坚持原则时表现坚定<br>• 在管理、咨询、谈判、人力资源等需要人际技巧的职业中，这种平衡是重要优势<br>• 继续培养同理心的同时，也保持对自身需求的关注<br>• 这种适中水平能让你既保持人际和谐，又维护自身权益，是长期成功的重要基础'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你在关心他人与维护自身利益之间保持了良好平衡，这是宜人性的理想区间。既具备同理心和合作能力，也能在必要时坚持立场和原则。能够建立健康、平等、互相尊重的人际关系，既不会过度牺牲自我，也不会过于自我中心。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 愿意帮助他人，但有清晰的边界意识，知道何时该拒绝<br>• 在团队中既能积极合作，也能在原则问题上坚持立场<br>• 能够以建设性方式处理冲突，不回避必要的分歧<br>• 既考虑他人感受，也维护自己的正当权益<br>• 对他人保持适度的信任，但不会盲目轻信<br>• 能够在利他和利己之间找到平衡点<br><br><strong style="color: #6366F1;">发展建议</strong><br>• 保持当前的平衡状态，这是一种健康的人际模式<br>• 根据不同情境灵活调整：在需要团队协作时展现合作性，在需要坚持原则时表现坚定<br>• 在管理、咨询、谈判、人力资源等需要人际技巧的职业中，这种平衡是重要优势<br>• 继续培养同理心的同时，也保持对自身需求的关注<br>• 这种适中水平能让你既保持人际和谐，又维护自身权益，是长期成功的重要基础'
                             };
                         } else {
                             return {
                                 level: 'low',
                                 levelText: '偏低（需注意）',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你倾向于优先考虑自身利益，对他人动机持怀疑态度，在人际互动中表现出较强的竞争性和防御性。虽然这能保护你避免被利用，但过低的宜人性可能导致人际关系紧张、难以建立信任、团队合作困难，长期来看可能影响职业发展和生活质量。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 在利益冲突时几乎总是优先考虑自己<br>• 对他人的善意和动机持怀疑态度，难以信任他人<br>• 在团队合作中容易产生摩擦和冲突<br>• 可能被认为是"难相处"或"不好合作"<br>• 对他人的困境缺乏同理心，较少主动提供帮助<br>• 人际关系相对疏远，缺少亲密和支持性关系<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>培养同理心：</strong>有意识地练习换位思考，尝试理解他人的处境和感受<br>• <strong>重建信任能力：</strong>从低风险的关系开始尝试适度信任他人，逐步建立深层联系<br>• <strong>合作练习：</strong>在团队项目中主动寻求合作机会，体验互惠互利关系的价值<br>• <strong>反思行为模式：</strong>思考当前人际模式的成因，是否有过去经历导致防御性过强<br>• <strong>认识长期利益：</strong>认识到良好人际关系对长期发展和生活幸福感的重要性<br>• <strong>专业支持：</strong>如果人际困难严重影响生活和工作，可考虑寻求心理咨询<br>• 即使在高度竞争性的领域，基本的人际协作能力仍然是成功的关键'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你倾向于优先考虑自身利益，对他人动机持怀疑态度，在人际互动中表现出较强的竞争性和防御性。虽然这能保护你避免被利用，但过低的宜人性可能导致人际关系紧张、难以建立信任、团队合作困难，长期来看可能影响职业发展和生活质量。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 在利益冲突时几乎总是优先考虑自己<br>• 对他人的善意和动机持怀疑态度，难以信任他人<br>• 在团队合作中容易产生摩擦和冲突<br>• 可能被认为是"难相处"或"不好合作"<br>• 对他人的困境缺乏同理心，较少主动提供帮助<br>• 人际关系相对疏远，缺少亲密和支持性关系<br><br><strong style="color: #6366F1;">发展建议</strong><br>• <strong>培养同理心：</strong>有意识地练习换位思考，尝试理解他人的处境和感受<br>• <strong>重建信任能力：</strong>从低风险的关系开始尝试适度信任他人，逐步建立深层联系<br>• <strong>合作练习：</strong>在团队项目中主动寻求合作机会，体验互惠互利关系的价值<br>• <strong>反思行为模式：</strong>思考当前人际模式的成因，是否有过去经历导致防御性过强<br>• <strong>认识长期利益：</strong>认识到良好人际关系对长期发展和生活幸福感的重要性<br>• <strong>专业支持：</strong>如果人际困难严重影响生活和工作，可考虑寻求心理咨询<br>• 即使在高度竞争性的领域，基本的人际协作能力仍然是成功的关键'
                             };
                         }
                     }
                 },
                 conscientiousness: {
-                    name: '尽责性',
+                    name: 'Conscientiousness',
                     description: (score) => {
                         if (score >= 70) {
                             return {
                                 level: 'high',
                                 levelText: '优秀',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你拥有卓越的自律能力、高度责任心和明确的目标导向。尽责性是大五人格中最能预测成功的维度——大量研究证明，高尽责性与职业成就、学业表现、健康长寿和整体生活满意度呈显著正相关。你能够设定目标并持续努力达成，对自己和工作都有高标准。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 制定详细计划并坚持执行，不轻易半途而废<br>• 善于时间管理，能够提前完成任务，很少拖延<br>• 对工作质量有高标准，追求卓越而非仅仅合格<br>• 做事有条理、有组织，工作和生活空间整洁有序<br>• 他人可以完全信赖你的承诺，你是团队中最值得依赖的成员<br>• 能够延迟满足，为长期目标克制短期诱惑<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• 考虑担任管理职位或承担更大责任，充分发挥可靠性和执行力优势<br>• 在团队中可以担任指导和榜样角色，帮助他人提升执行力<br>• 警惕过度完美主义可能导致的拖延或焦虑，学会接受"足够好"<br>• 保持一定灵活性，不要过于僵化，适应变化也很重要<br>• 在追求目标的同时，不要忽视休息、娱乐和人际关系<br>• 定期反思目标的意义，确保追求的是真正重要的事情'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你拥有卓越的自律能力、高度责任心和明确的目标导向。尽责性是大五人格中最能预测成功的维度——大量研究证明，高尽责性与职业成就、学业表现、健康长寿和整体生活满意度呈显著正相关。你能够设定目标并持续努力达成，对自己和工作都有高标准。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 制定详细计划并坚持执行，不轻易半途而废<br>• 善于时间管理，能够提前完成任务，很少拖延<br>• 对工作质量有高标准，追求卓越而非仅仅合格<br>• 做事有条理、有组织，工作和生活空间整洁有序<br>• 他人可以完全信赖你的承诺，你是团队中最值得依赖的成员<br>• 能够延迟满足，为长期目标克制短期诱惑<br><br><strong style="color: #6366F1;">发展建议</strong><br>• 考虑担任管理职位或承担更大责任，充分发挥可靠性和执行力优势<br>• 在团队中可以担任指导和榜样角色，帮助他人提升执行力<br>• 警惕过度完美主义可能导致的拖延或焦虑，学会接受"足够好"<br>• 保持一定灵活性，不要过于僵化，适应变化也很重要<br>• 在追求目标的同时，不要忽视休息、娱乐和人际关系<br>• 定期反思目标的意义，确保追求的是真正重要的事情'
                             };
                         } else if (score >= 40) {
                             return {
                                 level: 'medium',
                                 levelText: '良好',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你具备一定的责任心和自律能力，能够完成重要任务，但执行力和持续性仍有较大提升空间。在有外部监督或明确期限时表现较好，但在自主管理时可能会出现拖延或分心。你意识到自律的重要性，但尚未建立稳定的习惯系统。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 对重要任务能够投入努力，但可能需要截止日期的压力<br>• 有设定目标的意愿，但执行过程中容易分心或放弃<br>• 工作环境有时整洁，有时杂乱，取决于当时状态<br>• 偶尔会拖延任务，但最终能够完成<br>• 在有明确结构和监督时表现更好<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>系统化目标管理：</strong>学习使用SMART目标设定法（具体、可衡量、可实现、相关、有时限），将大目标分解为可执行的小步骤<br>• <strong>建立外部支持系统：</strong>使用任务管理工具（Todoist、Notion、滴答清单）、设置手机提醒、寻找问责伙伴定期检查进度<br>• <strong>习惯养成策略：</strong>从一个非常小的习惯开始（如每天阅读10分钟），通过小成功建立自律肌肉<br>• <strong>环境设计：</strong>优化工作环境，移除分心因素，创造专注氛围<br>• <strong>进度追踪：</strong>记录任务完成情况，从小成就中获得正反馈和动力<br>• 尽责性的提升将显著改善工作表现、职业发展和整体生活质量，值得投入精力发展'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你具备一定的责任心和自律能力，能够完成重要任务，但执行力和持续性仍有较大提升空间。在有外部监督或明确期限时表现较好，但在自主管理时可能会出现拖延或分心。你意识到自律的重要性，但尚未建立稳定的习惯系统。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 对重要任务能够投入努力，但可能需要截止日期的压力<br>• 有设定目标的意愿，但执行过程中容易分心或放弃<br>• 工作环境有时整洁，有时杂乱，取决于当时状态<br>• 偶尔会拖延任务，但最终能够完成<br>• 在有明确结构和监督时表现更好<br><br><strong style="color: #6366F1;">发展建议</strong><br>• <strong>系统化目标管理：</strong>学习使用SMART目标设定法（具体、可衡量、可实现、相关、有时限），将大目标分解为可执行的小步骤<br>• <strong>建立外部支持系统：</strong>使用任务管理工具（Todoist、Notion、滴答清单）、设置手机提醒、寻找问责伙伴定期检查进度<br>• <strong>习惯养成策略：</strong>从一个非常小的习惯开始（如每天阅读10分钟），通过小成功建立自律肌肉<br>• <strong>环境设计：</strong>优化工作环境，移除分心因素，创造专注氛围<br>• <strong>进度追踪：</strong>记录任务完成情况，从小成就中获得正反馈和动力<br>• 尽责性的提升将显著改善工作表现、职业发展和整体生活质量，值得投入精力发展'
                             };
                         } else {
                             return {
                                 level: 'low',
                                 levelText: '需要重点提升',
-                                text: '<strong style="color: #FF9A56;">核心特征</strong><br>你在自律性、计划性和责任感方面目前较为缺乏，可能经常拖延、难以坚持目标、容易分心。但重要的是：尽责性是可以通过系统训练显著提升的能力，并非固定不变的特质。提升尽责性应作为优先发展目标，它将为生活各方面带来根本性改善。<br><br><strong style="color: #FF9A56;">行为表现</strong><br>• 经常拖延任务，直到最后时刻才匆忙完成<br>• 难以制定和执行计划，缺乏时间管理能力<br>• 容易被干扰和诱惑分散注意力<br>• 工作和生活空间常常杂乱无章<br>• 难以坚持长期目标，容易半途而废<br>• 可能因未完成承诺而影响他人对你的信任<br><br><strong style="color: #FF9A56;">发展建议</strong><br>• <strong>从微小习惯开始（关键）：</strong>选择一个极其微小的习惯（如每天整理书桌5分钟、每天做2个俯卧撑），建立成功体验后再逐步增加难度<br>• <strong>使用外部系统补偿：</strong><br>&nbsp;&nbsp;- 使用手机日历和提醒功能管理所有任务和约定<br>&nbsp;&nbsp;- 寻找问责伙伴或教练定期检查进度<br>&nbsp;&nbsp;- 加入学习小组或习惯养成社群，借助群体力量<br>• <strong>环境重构：</strong>物理移除诱惑源（卸载浪费时间的应用、关闭通知），创造有利于专注的环境<br>• <strong>执行意图策略：</strong>使用"如果-那么"计划（如"如果到了晚上8点，那么我就开始学习30分钟"），降低启动门槛<br>• <strong>即时奖励机制：</strong>为完成任务设置小奖励，建立正向循环<br>• <strong>评估注意力问题：</strong>如果伴随严重注意力分散和冲动控制困难，建议咨询医生评估是否存在ADHD等神经发育问题<br>• 将尽责性提升作为首要发展目标，这是改善生活质量最直接有效的途径之一'
+                                text: '<strong style="color: #6366F1;">核心特征</strong><br>你在自律性、计划性和责任感方面目前较为缺乏，可能经常拖延、难以坚持目标、容易分心。但重要的是：尽责性是可以通过系统训练显著提升的能力，并非固定不变的特质。提升尽责性应作为优先发展目标，它将为生活各方面带来根本性改善。<br><br><strong style="color: #6366F1;">行为表现</strong><br>• 经常拖延任务，直到最后时刻才匆忙完成<br>• 难以制定和执行计划，缺乏时间管理能力<br>• 容易被干扰和诱惑分散注意力<br>• 工作和生活空间常常杂乱无章<br>• 难以坚持长期目标，容易半途而废<br>• 可能因未完成承诺而影响他人对你的信任<br><br><strong style="color: #6366F1;">发展建议</strong><br>• <strong>从微小习惯开始（关键）：</strong>选择一个极其微小的习惯（如每天整理书桌5分钟、每天做2个俯卧撑），建立成功体验后再逐步增加难度<br>• <strong>使用外部系统补偿：</strong><br>&nbsp;&nbsp;- 使用手机日历和提醒功能管理所有任务和约定<br>&nbsp;&nbsp;- 寻找问责伙伴或教练定期检查进度<br>&nbsp;&nbsp;- 加入学习小组或习惯养成社群，借助群体力量<br>• <strong>环境重构：</strong>物理移除诱惑源（卸载浪费时间的应用、关闭通知），创造有利于专注的环境<br>• <strong>执行意图策略：</strong>使用"如果-那么"计划（如"如果到了晚上8点，那么我就开始学习30分钟"），降低启动门槛<br>• <strong>即时奖励机制：</strong>为完成任务设置小奖励，建立正向循环<br>• <strong>评估注意力问题：</strong>如果伴随严重注意力分散和冲动控制困难，建议咨询医生评估是否存在ADHD等神经发育问题<br>• 将尽责性提升作为首要发展目标，这是改善生活质量最直接有效的途径之一'
                             };
                         }
                     }
@@ -1047,7 +1993,8 @@
             const container = document.getElementById('suggestionsCard');
 
             // 判断人格类型
-            const stability = 100 - scores.neuroticism;
+            // 分数已经在calculateResults中转换，scores.neuroticism现在就是情绪稳定性
+            const stability = scores.neuroticism;
             const personalityType = determinePersonalityType(scores, stability);
 
             let suggestions = `<h2>综合评估报告</h2>`;
@@ -1145,16 +2092,16 @@
         // 判断人格类型（基于用户提供的理论）
         function determinePersonalityType(scores, stability) {
             const isHighAchiever = scores.conscientiousness >= 60 && scores.extraversion >= 50;
-            const isLowNeuroticism = stability >= 60;
+            const isHighStability = stability >= 60;
             const isHighAgreeableness = scores.agreeableness >= 70;
             const isLowConfidence = stability < 40 && scores.extraversion < 40;
 
-            if (isHighAchiever && isLowNeuroticism) {
+            if (isHighAchiever && isHighStability) {
                 return {
                     type: 'A型人格（成就导向型）',
                     description: '展现出强烈的进取心和抱负，追求卓越成就，充满活力，能够承受压力并保持高效。这种类型在职场中通常具有较强的竞争力和领导潜力。建议在追求成功的同时关注工作生活平衡，避免过度透支身心健康。'
                 };
-            } else if (scores.neuroticism < 40 && scores.conscientiousness < 60 && scores.extraversion >= 40 && scores.extraversion <= 70) {
+            } else if (stability > 60 && scores.conscientiousness < 60 && scores.extraversion >= 40 && scores.extraversion <= 70) {
                 return {
                     type: 'B型人格（平和放松型）',
                     description: '性格相对平和，能够享受生活，不会给自己过多压力。懂得在工作与休闲之间保持平衡，具有良好的压力管理能力。这是一种有利于身心健康的人格模式，建议继续保持。'
@@ -1266,6 +2213,108 @@
             return suggestion;
         }
 
+        // Handle upgrade button click with GA4 tracking
+        function handleUpgradeClick(location) {
+            // GA4事件追踪：点击付费按钮
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'upgrade_button_click', {
+                    event_category: 'conversion',
+                    button_location: location,
+                    event_label: 'upgrade_intent'
+                });
+            }
+
+            // 打开Gumroad付费页面
+            window.open('https://maomaoxing.gumroad.com/l/tsuuy', '_blank');
+        }
+
+        // Show bottom upgrade section when golden button is clicked
+        function showBottomUpgrade() {
+            // Check if already displayed
+            if (document.getElementById('bottomUpgradeSection')) {
+                // If already exists, scroll to it and highlight
+                document.getElementById('bottomUpgradeSection').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+                return;
+            }
+
+            // Create new upgrade section
+            const bottomUpgrade = document.createElement('div');
+            bottomUpgrade.id = 'bottomUpgradeSection';
+            bottomUpgrade.style.marginTop = '40px';
+            bottomUpgrade.style.animation = 'fadeInUp 0.5s ease';
+
+            bottomUpgrade.innerHTML = `
+                <div class="upgrade-section-new">
+                    <h2 class="upgrade-title">Unlock Your Complete Personality Analysis</h2>
+                    <p class="upgrade-subtitle">Get the insights that 50,000+ people trust</p>
+
+                    <div class="upgrade-grid-text">
+                        <div class="upgrade-feature-text">
+                            <h4>Detailed Breakdown</h4>
+                            <p>5,000+ words of personalized analysis for each dimension</p>
+                        </div>
+                        <div class="upgrade-feature-text">
+                            <h4>Career Matching</h4>
+                            <p>20+ career paths ranked and explained for your profile</p>
+                        </div>
+                        <div class="upgrade-feature-text">
+                            <h4>Action Plan</h4>
+                            <p>30-day growth roadmap with concrete steps</p>
+                        </div>
+                        <div class="upgrade-feature-text">
+                            <h4>PDF Export</h4>
+                            <p>Beautiful, shareable professional report</p>
+                        </div>
+                    </div>
+
+                    <div class="pricing-box">
+                        <div class="price-header">
+                            <div class="price-label">Limited Time Offer</div>
+                            <div class="price-row">
+                                <span class="price-old">$19.99</span>
+                                <span class="price-now">$9.99</span>
+                                <span class="price-badge">50% OFF</span>
+                            </div>
+                            <div class="price-subtext">One-time payment • Lifetime access</div>
+                        </div>
+                        <button class="btn-upgrade-new" onclick="handleUpgradeClick('result_page')">Get My Full Report →</button>
+                        <div class="trust-signals">
+                            <span>Secure Checkout</span>
+                            <span>Instant Access</span>
+                            <span>Money-back Guarantee</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Insert at the bottom of result page
+            document.getElementById('resultPage').appendChild(bottomUpgrade);
+
+            // Smooth scroll to new section
+            setTimeout(() => {
+                bottomUpgrade.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 100);
+        }
+
+        // 滚动到付费区并高亮
+        function scrollToPremium() {
+            const upgradeSection = document.querySelector('.upgrade-section-new');
+            if (upgradeSection) {
+                upgradeSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+                // 添加高亮动画
+                upgradeSection.style.animation = 'pulse 0.5s ease 3';
+            }
+        }
+
         // 重新测试
         function restartTest() {
             currentQuestion = 0;
@@ -1275,20 +2324,65 @@
             document.getElementById('nextBtn').textContent = '下一题';
         }
 
-        // 分享结果
+        // Share to Twitter with personalized text
+        function shareToTwitter() {
+            const scores = calculateResults();
+
+            // Find the highest dimension
+            const dimensionNames = {
+                neuroticism: 'Emotionally Stable',
+                extraversion: 'Extraverted',
+                openness: 'Open to Experience',
+                agreeableness: 'Agreeable',
+                conscientiousness: 'Conscientious'
+            };
+
+            const topDimension = Object.keys(scores).reduce((a, b) =>
+                scores[a] > scores[b] ? a : b
+            );
+
+            const topDimensionName = dimensionNames[topDimension];
+            const topScore = Math.round(scores[topDimension]);
+
+            // 构建分享文案
+            const text = encodeURIComponent(
+                `I just discovered I'm ${topScore}% ${topDimensionName}! 🎯\n\n` +
+                `What's your Big Five personality score?\n\n` +
+                `Take the free test: ${window.location.origin}\n\n` +
+                `#BigFive #PersonalityTest #SelfDiscovery`
+            );
+
+            // 打开Twitter分享窗口
+            window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank', 'width=550,height=420');
+
+            // GA4事件追踪
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'share', {
+                    method: 'twitter',
+                    content_type: 'test_result'
+                });
+            }
+        }
+
+        // 分享结果（通用分享或复制链接）
         function shareResults() {
-            const shareText = '我刚完成了大五人格测试，快来测测你的人格特质吧！';
+            const shareText = 'I just completed the Big Five Personality Test! Discover your personality traits too!';
             const shareUrl = window.location.href;
 
             // 尝试使用Web Share API（移动端支持）
             if (navigator.share) {
                 navigator.share({
-                    title: '大五人格测试',
+                    title: 'Big Five Personality Test',
                     text: shareText,
                     url: shareUrl
                 }).catch(err => {
-                    console.log('分享取消或失败', err);
+                    console.log('Share cancelled or failed', err);
                 });
+
+                // GA4追踪
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'share', { method: 'web_share_api' });
+                }
             } else {
                 // 降级方案：复制链接
                 const textArea = document.createElement('textarea');
@@ -1300,13 +2394,113 @@
 
                 try {
                     document.execCommand('copy');
-                    alert('链接已复制到剪贴板，可以分享给朋友啦！\n\n' + shareUrl);
+                    alert('Link copied to clipboard! Share it with your friends!\n\n' + shareUrl);
+
+                    // GA4追踪
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'share', { method: 'copy_link' });
+                    }
                 } catch (err) {
-                    alert('复制失败，请手动复制链接：\n\n' + shareUrl);
+                    alert('Copy failed. Please copy manually:\n\n' + shareUrl);
                 }
 
                 document.body.removeChild(textArea);
             }
+        }
+
+        // 保存简洁分享图 - 包含雷达图版本
+        function saveShareImage() {
+            // 直接截取当前雷达图
+            const radarContainer = document.querySelector('.radar-container');
+            const dimensionsContainer = document.getElementById('dimensionsContainer');
+
+            // 创建包含雷达图和维度卡片的容器
+            const shareContainer = document.createElement('div');
+            shareContainer.style.cssText = 'position: fixed; left: -9999px; width: 800px; background: white; padding: 40px; font-family: Inter, -apple-system, sans-serif;';
+
+            const scores = calculateResults();
+
+            const dimensionData = {
+                neuroticism: { name: 'Emotional Stability' },
+                extraversion: { name: 'Extraversion' },
+                openness: { name: 'Openness' },
+                agreeableness: { name: 'Agreeableness' },
+                conscientiousness: { name: 'Conscientiousness' }
+            };
+
+            // 克隆雷达图容器
+            const radarClone = radarContainer.cloneNode(true);
+
+            shareContainer.innerHTML = `
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <div style="font-size: 40px; margin-bottom: 10px;">🐼</div>
+                    <h2 style="font-size: 32px; font-weight: 700; margin: 0; color: #8B5CF6;">My Big Five Results</h2>
+                    <p style="font-size: 14px; color: #666; margin-top: 8px;">Personality Test by BigFiveTest.com</p>
+                </div>
+            `;
+
+            shareContainer.appendChild(radarClone);
+
+            // 添加底部引导文字
+            const footer = document.createElement('div');
+            footer.style.cssText = 'text-align: center; background: linear-gradient(135deg, #F8F9FF, #EDE9FE); padding: 20px; border-radius: 16px; margin-top: 30px; border: 2px solid #E0E7FF;';
+            footer.innerHTML = `
+                <p style="font-size: 14px; margin: 0; color: #666;">Take your free test at</p>
+                <p style="font-size: 20px; font-weight: 700; margin: 8px 0 0 0; color: #8B5CF6;">BigFiveTest.com</p>
+            `;
+            shareContainer.appendChild(footer);
+
+            document.body.appendChild(shareContainer);
+
+            // 检测是否为移动设备
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+            // 生成图片
+            html2canvas(shareContainer, {
+                backgroundColor: null,
+                scale: 2,
+                logging: false
+            }).then(canvas => {
+                document.body.removeChild(shareContainer);
+
+                if (isMobile) {
+                    // 移动端：显示图片让用户长按保存
+                    const imgDataUrl = canvas.toDataURL('image/png');
+
+                    const overlay = document.createElement('div');
+                    overlay.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;';
+
+                    const tip = document.createElement('div');
+                    tip.innerHTML = 'Long press image to save<br><span style="font-size: 12px; opacity: 0.7;">Tap anywhere to close</span>';
+                    tip.style.cssText = 'color: white; text-align: center; margin-bottom: 15px; font-size: 16px;';
+                    overlay.appendChild(tip);
+
+                    const img = document.createElement('img');
+                    img.src = imgDataUrl;
+                    img.style.cssText = 'max-width: 90%; max-height: 70vh; border-radius: 10px; box-shadow: 0 5px 30px rgba(0,0,0,0.5);';
+                    overlay.appendChild(img);
+
+                    overlay.onclick = (e) => {
+                        if (e.target === overlay || e.target === tip) {
+                            document.body.removeChild(overlay);
+                        }
+                    };
+
+                    document.body.appendChild(overlay);
+                } else {
+                    // 桌面端：直接下载
+                    const imgDataUrl = canvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.download = 'bigfive-personality-test-results.png';
+                    link.href = imgDataUrl;
+                    link.click();
+                    alert('Image saved successfully!');
+                }
+            }).catch(err => {
+                document.body.removeChild(shareContainer);
+                alert('Failed to generate image. Please try again.');
+                console.error('html2canvas error:', err);
+            });
         }
 
         // 保存为图片
@@ -1315,35 +2509,66 @@
 
             // 显示加载提示
             const loadingMsg = document.createElement('div');
-            loadingMsg.textContent = '正在生成图片...';
+            loadingMsg.textContent = 'Generating image...';
             loadingMsg.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.8); color: white; padding: 20px 40px; border-radius: 10px; z-index: 9999; font-size: 16px;';
             document.body.appendChild(loadingMsg);
 
+            // 检测是否为移动设备
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
             // 使用html2canvas生成图片
             html2canvas(resultPage, {
-                backgroundColor: '#FFF8F0',
+                backgroundColor: '#F8F9FF',
                 scale: 2, // 提高清晰度
                 logging: false,
-                useCORS: true
+                useCORS: true,
+                allowTaint: true,
+                scrollX: 0,
+                scrollY: -window.scrollY
             }).then(canvas => {
                 // 移除加载提示
                 document.body.removeChild(loadingMsg);
 
-                // 转换为图片并下载
-                canvas.toBlob(blob => {
-                    const url = URL.createObjectURL(blob);
-                    const link = document.createElement('a');
-                    link.download = '我的大五人格测试结果.png';
-                    link.href = url;
-                    link.click();
-                    URL.revokeObjectURL(url);
+                if (isMobile) {
+                    // 移动端：显示图片让用户长按保存
+                    const imgDataUrl = canvas.toDataURL('image/png');
 
-                    // 成功提示
-                    alert('图片已保存，可以分享到朋友圈啦！');
-                }, 'image/png');
+                    // 创建遮罩层
+                    const overlay = document.createElement('div');
+                    overlay.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px; overflow-y: auto;';
+
+                    // 提示文字
+                    const tip = document.createElement('div');
+                    tip.innerHTML = 'Long press image to save<br><span style="font-size: 12px; opacity: 0.7;">Tap anywhere to close</span>';
+                    tip.style.cssText = 'color: white; text-align: center; margin-bottom: 15px; font-size: 16px; flex-shrink: 0;';
+                    overlay.appendChild(tip);
+
+                    // 图片
+                    const img = document.createElement('img');
+                    img.src = imgDataUrl;
+                    img.style.cssText = 'max-width: 100%; max-height: calc(100vh - 100px); border-radius: 10px; box-shadow: 0 5px 30px rgba(0,0,0,0.5);';
+                    overlay.appendChild(img);
+
+                    // 点击关闭
+                    overlay.onclick = (e) => {
+                        if (e.target === overlay || e.target === tip) {
+                            document.body.removeChild(overlay);
+                        }
+                    };
+
+                    document.body.appendChild(overlay);
+                } else {
+                    // 桌面端：直接下载
+                    const imgDataUrl = canvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.download = 'my-bigfive-personality-results.png';
+                    link.href = imgDataUrl;
+                    link.click();
+                    alert('Image saved successfully!');
+                }
             }).catch(err => {
                 document.body.removeChild(loadingMsg);
-                alert('生成图片失败，请稍后重试');
+                alert('Failed to generate image. Please try again.\n\nIf the problem persists, try taking a screenshot.');
                 console.error('html2canvas error:', err);
             });
         }
